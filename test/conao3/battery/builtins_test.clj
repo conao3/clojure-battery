@@ -205,7 +205,7 @@
   (t/is (= 10 (b/sum [] 10)))
   (t/is (= 0 (b/sum [])))
   (t/is (= 0.0 (b/sum [0.0])))
-  (t/is (Double/isInfinite (b/sum [(Double/POSITIVE_INFINITY) 1.0]))))
+  (t/is (Double/isInfinite (b/sum [Double/POSITIVE_INFINITY 1.0]))))
 
 (t/deftest test-round-ndigits
   (t/is (= 3.14 (b/round 3.14159 2)))
@@ -226,3 +226,17 @@
 (t/deftest test-sorted-key
   (t/is (= ["hi" "hey" "hello"] (b/sorted ["hello" "hi" "hey"] {:key count})))
   (t/is (= ["hello" "hey" "hi"] (b/sorted ["hello" "hi" "hey"] {:key count :reverse true}))))
+
+(t/deftest test-unicode-code-points
+  (let [supplementary "\uD83D\uDE00"]
+    (t/is (= supplementary (b/chr 0x1f600)))
+    (t/is (= 0x1f600 (b/ord supplementary)))
+    (t/is (= 0x41 (b/ord "A")))
+    (t/is (= 3 (b/len (str "a" supplementary "\u00e9"))))
+    (t/is (= 2 (b/len "e\u0301")))
+    (doseq [point [0 0xd7ff 0xd800 0xffff 0x10000 0x10ffff]]
+      (t/is (= point (b/ord (b/chr point)))))
+    (doseq [invalid [-1 0x110000 65.5]]
+      (t/is (thrown? ExceptionInfo (b/chr invalid))))
+    (doseq [invalid ["" "ab" (str supplementary "x") nil 65]]
+      (t/is (thrown? ExceptionInfo (b/ord invalid))))))

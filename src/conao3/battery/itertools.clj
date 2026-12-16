@@ -1,24 +1,58 @@
-(ns conao3.battery.itertools)
+(ns conao3.battery.itertools
+  (:refer-clojure :exclude [count cycle filter map repeat]))
 
 (defn accumulate
   ([coll] (if-let [s (seq coll)] (reductions + s) []))
   ([coll func] (if-let [s (seq coll)] (reductions func s) []))
   ([coll func initial] (reductions func initial coll)))
 
-(defn batched [coll n]
-  (when (<= n 0)
-    (throw (ex-info "n must be at least one" {})))
-  (clojure.core/map vec (partition-all n coll)))
+(defn- require-positive-size [n]
+  (when-not (and (integer? n) (pos? n))
+    (throw (ex-info "n must be a positive integer" {:n n}))))
+
+(defn batched
+  "Yield vectors of up to n items. With :strict true, throw when an
+  incomplete final batch is realized."
+  [coll n & {:keys [strict]}]
+  (require-positive-size n)
+  (letfn [(step [coll]
+            (lazy-seq
+             (let [[batch tail]
+                   (loop [remaining coll batch []]
+                     (if (= n (clojure.core/count batch))
+                       [batch remaining]
+                       (if-let [s (seq remaining)]
+                         (recur (rest s) (conj batch (first s)))
+                         [batch nil])))]
+               (when (seq batch)
+                 (when (and strict (not= n (clojure.core/count batch)))
+                   (throw (ex-info "batched: incomplete batch"
+                                   {:expected n :actual (clojure.core/count batch)})))
+                 (cons batch (step tail))))))]
+    (step coll)))
+
+(defn chain-from-iterable
+  "Lazily concatenate collections, advancing the outer sequence only
+  when the current collection is exhausted."
+  [colls]
+  (letfn [(step [colls]
+            (lazy-seq
+             (loop [remaining colls]
+               (when-let [s (seq remaining)]
+                 (if-let [items (seq (first s))]
+                   (concat items (step (rest s)))
+                   (recur (rest s)))))))]
+    (step colls)))
 
 (defn chain [& colls]
-  (apply concat colls))
+  (chain-from-iterable colls))
 
-(defn chain-from-iterable [colls]
-  (apply concat colls))
+(defn- require-nonnegative-length [r]
+  (when-not (and (integer? r) (not (neg? r)))
+    (throw (ex-info "r must be a non-negative integer" {:r r}))))
 
 (defn combinations [coll r]
-  (when (neg? r)
-    (throw (ex-info "r must be non-negative" {})))
+  (require-nonnegative-length r)
   (let [pool (vec coll)
         n (clojure.core/count pool)]
     (cond
@@ -30,6 +64,7 @@
         (vec (cons (nth pool i) rest-combo))))))
 
 (defn combinations-with-replacement [coll r]
+  (require-nonnegative-length r)
   (let [pool (vec coll)]
     (cond
       (= r 0) [[]]
@@ -40,6 +75,7 @@
         (vec (cons (nth pool i) rest-combo))))))
 
 (defn permutations [coll r]
+  (require-nonnegative-length r)
   (let [pool (vec coll)
         n (clojure.core/count pool)]
     (cond
@@ -94,19 +130,27 @@
                             [(take (- n 2) args) (last args)]
                             [args nil])]
     (doseq [c colls]
-      (when-not (sequential? c)
+      (when-not (seqable? c)
         (throw (ex-info "zip-longest requires iterables" {}))))
     (if (empty? colls)
       []
-      (letfn [(step [seqs]
-                (when (some some? seqs)
-                  (lazy-seq
-                   (cons (mapv #(if (some? %) (first %) fillvalue) seqs)
-                         (step (mapv #(when (some? %) (next %)) seqs))))))]
-        (step (mapv seq colls))))))
+      (letfn [(step [colls]
+                (lazy-seq
+                 (let [seqs (mapv seq colls)]
+                   (when (some some? seqs)
+                     (cons (mapv #(if (some? %) (first %) fillvalue) seqs)
+                           (step (mapv #(when (some? %) (rest %)) seqs)))))))]
+        (step colls)))))
+
+(defn sliding-window
+  "Lazily yield overlapping vectors of n consecutive items, one position
+  apart. Yield only complete windows."
+  [coll n]
+  (require-positive-size n)
+  (clojure.core/map vec (partition n 1 coll)))
 
 (defn pairwise [coll]
-  (clojure.core/map vector coll (rest coll)))
+  (sliding-window coll 2))
 
 (defn product [& colls]
   (reduce (fn [acc coll]
@@ -129,17 +173,23 @@
   (clojure.core/map #(apply func %) coll))
 
 (defn islice
-  ([coll stop]
-   (if (nil? stop)
-     coll
-     (take stop coll)))
-  ([coll start stop]
-   (islice coll start stop 1))
+  "Lazily yield items at indices from start (inclusive) to stop
+  (exclusive), advancing by step. Nil start and step default to 0 and 1;
+  nil stop leaves the slice unbounded."
+  ([coll stop] (islice coll nil stop nil))
+  ([coll start stop] (islice coll start stop nil))
   ([coll start stop step]
-   (->> coll
-        (drop start)
-        (take (max 0 (- stop start)))
-        (take-nth step))))
+   (let [start (if (nil? start) 0 start)
+         step (if (nil? step) 1 step)]
+     (doseq [[arg n] [[:start start] [:stop stop]]]
+       (when-not (or (nil? n) (and (integer? n) (not (neg? n))))
+         (throw (ex-info "islice indices must be non-negative integers or nil"
+                         {:argument arg :value n}))))
+     (when-not (and (integer? step) (pos? step))
+       (throw (ex-info "islice step must be a positive integer or nil"
+                       {:step step})))
+     ;; A fully realized slice skips through start even when stop is smaller.
+     (take-nth step (drop start (if (nil? stop) coll (take (max start stop) coll)))))))
 
 (defn takewhile [pred coll]
   (take-while pred coll))

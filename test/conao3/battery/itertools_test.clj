@@ -245,3 +245,96 @@
     (t/is (= [false [1]] (first result)))
     (t/is (= [true [2]] (second result)))
     (t/is (= 4 (count result)))))
+
+(defn- observed-seq [seen coll]
+  (lazy-seq
+   (when-let [s (seq coll)]
+     (let [x (first s)]
+       (swap! seen conj x)
+       (cons x (observed-seq seen (rest s)))))))
+
+(t/deftest test-batched-strict
+  (t/is (= [] (vec (itertools/batched [] 2 :strict true))))
+  (t/is (= [[1 2] [3 4]] (vec (itertools/batched [1 2 3 4] 2 :strict true))))
+  (t/is (= [[1 2] [3]] (vec (itertools/batched [1 2 3] 2 :strict false))))
+  (let [seen (atom [])
+        batches (itertools/batched (observed-seq seen [1 2 3]) 2 :strict true)]
+    (t/is (empty? @seen))
+    (t/is (= [1 2] (first batches)))
+    (t/is (= [1 2] @seen))
+    (t/is (thrown-with-msg? ExceptionInfo #"incomplete batch" (second batches)))
+    (t/is (= [1 2 3] @seen)))
+  (t/is (thrown? ExceptionInfo (itertools/batched [] 1.5))))
+
+(t/deftest test-sliding-window
+  (t/is (= [] (vec (itertools/sliding-window [] 3))))
+  (t/is (= [] (vec (itertools/sliding-window [1 2] 3))))
+  (t/is (= [[nil] [false]] (vec (itertools/sliding-window [nil false] 1))))
+  (t/is (= [[1 2] [2 3] [3 4]]
+           (vec (itertools/sliding-window [1 2 3 4] 2))))
+  (let [seen (atom [])
+        windows (itertools/sliding-window (observed-seq seen (range)) 3)]
+    (t/is (empty? @seen))
+    (t/is (= [0 1 2] (first windows)))
+    (t/is (= [0 1 2] @seen))
+    (t/is (= [1 2 3] (second windows)))
+    (t/is (= [0 1 2 3] @seen)))
+  (doseq [n [0 -1 1.5]]
+    (t/is (thrown? ExceptionInfo (itertools/sliding-window [] n)))))
+
+(t/deftest test-islice-bounds
+  (t/is (= [0 2 4] (vec (itertools/islice (range 5) nil nil 2))))
+  (t/is (= [1 2 3 4] (vec (itertools/islice (range 5) 1 nil nil))))
+  (t/is (= [2 5 8] (vec (take 3 (itertools/islice (range) 2 nil 3)))))
+  (t/is (= [] (vec (itertools/islice [] 2 nil 1))))
+  (doseq [[start stop step] [[-1 5 1] [0 -1 1] [0 3 0] [0 3 -1]
+                              [1.5 3 1] [0 3.5 1] [0 3 1.5]]]
+    (t/is (thrown? ExceptionInfo (itertools/islice [] start stop step))))
+  (t/is (thrown? ExceptionInfo (itertools/islice [] -1))))
+
+(t/deftest test-islice-matches-finite-index-selection
+  (doseq [n (range 9)
+          start (range 9)
+          stop (range 9)
+          step (range 1 5)]
+    (t/is (= (vec (range start (min stop n) step))
+             (vec (itertools/islice (range n) start stop step))))))
+
+(t/deftest test-islice-realization
+  (doseq [[start stop step expected consumed] [[0 7 5 [0 5] (range 7)]
+                                               [3 1 5 [] (range 3)]
+                                               [0 0 1 [] []]]]
+    (let [seen (atom [])
+          slice (itertools/islice (observed-seq seen (range 10)) start stop step)]
+      (t/is (empty? @seen))
+      (t/is (= expected (vec slice)))
+      (t/is (= consumed @seen)))))
+
+(t/deftest test-chain-and-zip-realize-only-on-demand
+  (let [seen (atom [])
+        outer (observed-seq seen [[] [1 nil] [2] [3]])
+        result (itertools/chain-from-iterable outer)]
+    (t/is (empty? @seen))
+    (t/is (= [1 nil] (vec (take 2 result))))
+    (t/is (= [[] [1 nil]] @seen))
+    (t/is (= [1 nil 2 3] (vec result))))
+  (let [seen (atom [])
+        result (itertools/zip-longest (observed-seq seen (range)) [nil] :fillvalue :missing)]
+    (t/is (empty? @seen))
+    (t/is (= [0 nil] (first result)))
+    (t/is (= [0] @seen))
+    (t/is (= [1 :missing] (second result)))
+    (t/is (= [0 1] @seen)))
+  (t/is (= [[\a 1] [\b :missing]]
+           (vec (itertools/zip-longest "ab" (int-array [1]) :fillvalue :missing))))
+  (let [seen (atom [])
+        result (itertools/pairwise (observed-seq seen (range)))]
+    (t/is (empty? @seen))
+    (t/is (= [0 1] (first result)))
+    (t/is (= [0 1] @seen))))
+
+(t/deftest test-invalid-combinatoric-lengths
+  (doseq [f [itertools/combinations itertools/combinations-with-replacement itertools/permutations]
+          length [-1 0.5]]
+    (t/is (thrown? ExceptionInfo (f [] length)))
+    (t/is (thrown? ExceptionInfo (f [1] length)))))

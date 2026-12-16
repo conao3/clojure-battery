@@ -1,6 +1,7 @@
 ;; Original: Lib/builtins.py (built-in module)
 
-(ns conao3.battery.builtins)
+(ns conao3.battery.builtins
+  (:refer-clojure :exclude [abs filter format hash map max min next range]))
 
 (defn abs [x]
   (Math/abs (double x)))
@@ -20,8 +21,15 @@
 (defn callable? [obj]
   (fn? obj))
 
-(defn chr [i]
-  (char i))
+(defn chr
+  "Return a JVM character for a BMP code point, or a one-code-point
+  string for a supplementary code point."
+  [i]
+  (when-not (and (integer? i) (<= 0 i Character/MAX_CODE_POINT))
+    (throw (ex-info "chr requires an integer code point in range" {:value i})))
+  (if (< i Character/MIN_SUPPLEMENTARY_CODE_POINT)
+    (char i)
+    (String. (Character/toChars (int i)))))
 
 (defn divmod [a b]
   (if (and (integer? a) (integer? b))
@@ -84,9 +92,12 @@
   ([callable sentinel]
    (take-while #(not= % sentinel) (repeatedly callable))))
 
+(defn- code-point-count [^String s]
+  (.codePointCount s 0 (.length s)))
+
 (defn len [x]
   (cond
-    (string? x)  (.length ^String x)
+    (string? x)  (code-point-count x)
     (counted? x) (count x)
     (instance? java.util.Collection x) (.size ^java.util.Collection x)
     :else (throw (ex-info (str "object has no len(): " (type x)) {}))))
@@ -121,8 +132,15 @@
 (defn oct [x]
   (str "0o" (Long/toOctalString (long x))))
 
-(defn ord [c]
-  (int c))
+(defn ord
+  "Return the Unicode code point of a JVM character or a string containing
+  exactly one code point."
+  [c]
+  (cond
+    (char? c) (int c)
+    (and (string? c) (= 1 (code-point-count c))) (.codePointAt ^String c 0)
+    :else (throw (ex-info "ord requires a character or a one-code-point string"
+                          {:value c}))))
 
 (defn pow
   ([base exp] (Math/pow (double base) (double exp)))

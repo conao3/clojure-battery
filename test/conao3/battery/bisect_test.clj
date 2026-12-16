@@ -8,10 +8,6 @@
   (:import
    [clojure.lang ExceptionInfo]))
 
-(defn- make-range
-  [start stop]
-  (atom {:start start :stop stop :last-insert nil}))
-
 (defn- range-len
   [r]
   (let [m @r]
@@ -27,11 +23,6 @@
       (if (>= idx n)
         (throw (IndexOutOfBoundsException. (str idx)))
         (+ (:start m) idx)))))
-
-(defn- range-insert
-  [r idx item]
-  (swap! r assoc :last-insert [idx item])
-  r)
 
 (defn- user-list
   [value]
@@ -141,14 +132,6 @@
    [(:bisect-left module) [1 2 2 3 3 3 4 4 4 4] 4 6]
    [(:bisect-left module) [1 2 2 3 3 3 4 4 4 4] 5 10]])
 
-(defn- lookup-func
-  [module f]
-  (case f
-    :bisect-left (:bisect-left module)
-    :bisect-right (:bisect-right module)
-    :insort-left (:insort-left module)
-    :insort-right (:insort-right module)))
-
 (defn- wrap-arity [f min-args]
   (fn [& args]
     (when (< (count args) min-args)
@@ -156,7 +139,7 @@
     (apply f args)))
 
 (defn- module->env [module]
-  (if (= :python module)
+  (when (= :python module)
     (let [bisect-right-w (wrap-arity bisect/bisect-right 2)
           insort-right-w (wrap-arity bisect/insort-right 2)]
       {:bisect-left (wrap-arity bisect/bisect-left 2)
@@ -172,11 +155,6 @@
     (doseq [[f data elem expected] (precomputed-cases mod)]
       (t/is (= expected (f data elem)))
       (t/is (= expected (f (user-list data) elem))))))
-
-(defn- choose-module [module]
-  (if (= :python module)
-    (module->env :python)
-    (module->env :python)))
 
 (defn- bisect-left
   [module data x & args]
@@ -593,3 +571,40 @@
     (t/is (= (nth sorted-data (bisect-left m keys 1)) ["blue" 1]))
     (t/is (= (nth sorted-data (bisect-left m keys 5)) ["red" 5]))
     (t/is (= (nth sorted-data (bisect-left m keys 8)) ["yellow" 8]))))
+
+(t/deftest test-keyed-search-compares-an-already-transformed-needle
+  (let [items [{:rank 1} {:rank 3 :id :first} {:rank 3 :id :second}]
+        key-fn (fn [item]
+                 (t/is (map? item))
+                 (:rank item))]
+    (t/is (= 1 (bisect/bisect-left items 3 :key key-fn)))
+    (t/is (= 3 (bisect/bisect-right items 3 :key key-fn)))
+    (t/is (= 2 (bisect/bisect-left items 3 2 nil :key :rank)))
+    (t/is (= 3 (bisect/bisect-right items 3 :hi nil :key :rank)))
+    (t/is (= 2 (bisect/bisect-right [1 2 3] 2 :key nil)))))
+
+(t/deftest test-keyed-insertion-preserves-the-original-value
+  (let [old {:rank 3 :id :old}
+        item {:rank 3 :id :new}
+        key-calls (atom 0)
+        key-fn (fn [x]
+                 (when (identical? item x)
+                   (swap! key-calls inc))
+                 (:rank x))
+        left (atom [old])
+        right (atom (list old))]
+    (bisect/insort-left left item :key key-fn)
+    (bisect/insort-right right item :key key-fn)
+    (t/is (= [item old] @left))
+    (t/is (= [old item] @right))
+    (t/is (= 2 @key-calls))))
+
+(t/deftest test-insertion-recomputes-the-index-on-atom-retry
+  (doseq [insert [bisect/insort-left bisect/insort-right]]
+    (let [items (atom [2 4])
+          updated? (atom false)]
+      (insert items 3 :key (fn [x]
+                             (when (compare-and-set! updated? false true)
+                               (swap! items #(into [0 1] %)))
+                             x))
+      (t/is (= [0 1 2 3 4] @items)))))
