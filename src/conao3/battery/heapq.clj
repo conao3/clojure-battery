@@ -155,20 +155,50 @@
         (reset! heap-atom (sift-down-max v 0 (count v)))
         top))))
 
-(defn nsmallest [n data]
-  (when-not (sequential? data)
+;; A nil :key means the items themselves are compared.
+(defn- select-first [n data key-fn cmp]
+  (when-not (and (some? data) (seqable? data))
     (throw (ex-info "data must be iterable" {})))
-  (vec (take n (sort data))))
+  (vec (take n (sort-by (or key-fn identity) cmp data))))
 
-(defn nlargest [n data]
-  (when-not (sequential? data)
-    (throw (ex-info "data must be iterable" {})))
-  (vec (take n (sort > data))))
+(defn nsmallest
+  "Return a vector of the n smallest items, in ascending order. Items with
+  equal keys keep their input order."
+  [n data & {:keys [key]}]
+  (select-first n data key safe-compare))
 
-(defn heap-merge [& args]
-  (let [n (count args)
-        has-key? (and (>= n 2) (= :key (nth args (- n 2))))
-        [seqs key-fn] (if has-key?
-                        [(take (- n 2) args) (last args)]
-                        [args identity])]
-    (sort-by key-fn (apply concat seqs))))
+(defn nlargest
+  "Return a vector of the n largest items, in descending order. Items with
+  equal keys keep their input order."
+  [n data & {:keys [key]}]
+  (select-first n data key #(safe-compare %2 %1)))
+
+(defn- split-merge-options [args]
+  (loop [args (vec args) opts {}]
+    (let [n (count args)
+          option (when (>= n 2) (nth args (- n 2)))]
+      ;; Set lookup would hash a possibly infinite input collection.
+      (if (or (identical? :key option) (identical? :reverse option))
+        (recur (subvec args 0 (- n 2)) (assoc opts option (peek args)))
+        [args opts]))))
+
+(defn heap-merge
+  "Lazily merge sorted collections into one sorted sequence. Trailing
+  :key and :reverse options select the comparison key and descending
+  order. Items with equal keys keep the order of the input collections."
+  [& args]
+  (let [[colls {:keys [key reverse]}] (split-merge-options args)
+        key-fn (or key identity)
+        compare-heads (fn [[k1 i1] [k2 i2]]
+                        (let [c (if reverse (safe-compare k2 k1) (safe-compare k1 k2))]
+                          (if (zero? c) (compare i1 i2) c)))
+        add-head (fn [heads i coll]
+                   (if-let [s (seq coll)]
+                     (conj heads [(key-fn (first s)) i s])
+                     heads))
+        step (fn step [heads]
+               (when-let [[_ i s :as head] (first heads)]
+                 (cons (first s)
+                       (lazy-seq (step (add-head (disj heads head) i (rest s)))))))]
+    (lazy-seq
+     (step (reduce-kv add-head (sorted-set-by compare-heads) colls)))))

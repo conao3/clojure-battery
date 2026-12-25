@@ -349,3 +349,42 @@
   (let [result (vec (heapq/heap-merge [[-1 0] [-2 1]] [[-3 2]] :key first))]
     (t/is (= 3 (count result)))
     (t/is (= -3 (first (first result))))))
+
+(t/deftest test-nlargest-orders-any-comparable
+  (t/is (= ["c" "b"] (heapq/nlargest 2 ["a" "c" "b"])))
+  (t/is (= [[3 1] [1 2]] (heapq/nlargest 2 [[1 2] [3 1] [0 9]])))
+  (t/is (= [\c \b] (heapq/nlargest 2 "abc")))
+  (t/is (thrown? ExceptionInfo (heapq/nlargest 2 [1 "a"]))))
+
+(t/deftest test-nsmallest-nlargest-iterables
+  (t/is (= [3 2] (heapq/nlargest 2 #{3 1 2})))
+  (t/is (= [1 2] (heapq/nsmallest 2 #{3 1 2})))
+  (t/is (= [9 8] (heapq/nlargest 2 (map identity (range 10)))))
+  (t/is (thrown? ExceptionInfo (heapq/nsmallest 2 nil)))
+  (t/is (thrown? ExceptionInfo (heapq/nlargest 2 nil))))
+
+(t/deftest test-nsmallest-nlargest-key-is-stable
+  (let [data ["bb" "a" "cc" "d"]]
+    (t/is (= ["bb" "cc"] (heapq/nlargest 2 data :key count)))
+    (t/is (= ["a" "d"] (heapq/nsmallest 2 data :key count)))
+    (t/is (= ["d" "cc"] (heapq/nlargest 2 data :key nil)))))
+
+(t/deftest test-heap-merge-is-lazy
+  (let [result (deref (future (vec (take 6 (heapq/heap-merge (iterate inc 0) (iterate inc 0)))))
+                      5000 ::timeout)]
+    (t/is (= [0 0 1 1 2 2] result)))
+  (let [failing (lazy-seq (cons 1 (lazy-seq (throw (ExceptionInfo. "boom" {})))))]
+    (t/is (= 1 (first (heapq/heap-merge failing [2]))))
+    (t/is (thrown? ExceptionInfo (second (heapq/heap-merge failing [2]))))))
+
+(t/deftest test-heap-merge-consumes-inputs-in-order
+  (t/is (= [2 3 1] (heapq/heap-merge [3 1] [2])))
+  (t/is (= [1 2] (heapq/heap-merge nil [1] [] (list 2)))))
+
+(t/deftest test-heap-merge-key-and-reverse
+  (t/is (= ["dog" "cat" "fish" "horse" "kangaroo"]
+           (heapq/heap-merge ["dog" "horse"] ["cat" "fish" "kangaroo"] :key count)))
+  (t/is (= [5 4 3 2 1] (heapq/heap-merge [5 3 1] [4 2] :reverse true)))
+  (t/is (= ["kangaroo" "horse" "fish" "dog" "cat"]
+           (heapq/heap-merge ["horse" "dog"] ["kangaroo" "fish" "cat"] :key count :reverse true)
+           (heapq/heap-merge ["horse" "dog"] ["kangaroo" "fish" "cat"] :reverse true :key count))))

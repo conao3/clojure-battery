@@ -1,6 +1,6 @@
 (ns conao3.battery.json)
 
-(defn- escape-string [s]
+(defn- escape-string [s ensure-ascii]
   (let [sb (StringBuilder.)]
     (.append sb \")
     (doseq [c s]
@@ -10,82 +10,116 @@
         \newline (.append sb "\\n")
         \return (.append sb "\\r")
         \tab (.append sb "\\t")
-        (if (< (int c) 32)
+        \backspace (.append sb "\\b")
+        \formfeed (.append sb "\\f")
+        (if (or (< (int c) 32) (and ensure-ascii (> (int c) 126)))
           (.append sb (format "\\u%04x" (int c)))
           (.append sb c))))
     (.append sb \")
     (.toString sb)))
 
-(defn- dumps-value [v indent sort-keys item-sep kv-sep depth]
+(defn- float-string
+  "Format a float as Python's float repr does: positional notation for
+  decimal exponents from -4 through 15, scientific notation otherwise."
+  [x]
+  (let [d (double x)]
+    (cond
+      (Double/isNaN d) "NaN"
+      (Double/isInfinite d) (if (pos? d) "Infinity" "-Infinity")
+      (zero? d) (str d)
+      :else
+      ;; Double/toString keeps two digits for subnormals that need only one.
+      (let [decimal (BigDecimal. (str x))
+            shorter (.round decimal (java.math.MathContext. 1))
+            decimal (.stripTrailingZeros
+                     (if (== d (.doubleValue shorter)) shorter decimal))
+            exponent (- (.precision decimal) (.scale decimal) 1)]
+        (if (<= -4 exponent 15)
+          (let [s (.toPlainString decimal)]
+            (if (clojure.string/includes? s ".") s (str s ".0")))
+          (let [digits (str (.abs (.unscaledValue decimal)))]
+            (str (when (neg? d) "-")
+                 (subs digits 0 1)
+                 (when (> (count digits) 1) (str "." (subs digits 1)))
+                 (if (neg? exponent) "e-" "e+")
+                 (format "%02d" (abs exponent)))))))))
+
+(defn- scalar-string
+  "Return the JSON text of nil, a boolean or a number, or nil for any
+  other value."
+  [v]
   (cond
-    (nil? v)      "null"
-    (= true v)    "true"
-    (= false v)   "false"
-    (string? v)   (escape-string v)
-    (integer? v)  (str v)
-    (float? v)    (let [s (str v)]
-                    (if (clojure.string/includes? s "E")
-                      (clojure.string/replace s "E" "e+")
-                      s))
-    (ratio? v)    (str (double v))
-    (map? v)      (let [entries (if sort-keys (sort-by key v) (seq v))
-                        inner-indent (when indent (str indent (apply str (repeat depth "  "))))
-                        sep (or item-sep (if indent ",\n" ", "))
-                        kvs (clojure.string/join (str item-sep (if (and indent (not item-sep))
-                                                                  (str "\n" inner-indent "  ")
-                                                                  ""))
-                                                 (map (fn [[k val]]
-                                                        (str (escape-string (name k))
-                                                             (or kv-sep (if indent ": " ": "))
-                                                             (dumps-value val indent sort-keys item-sep kv-sep (inc depth))))
-                                                      entries))]
-                    (if (empty? entries)
-                      "{}"
-                      (if indent
-                        (let [pad (apply str (repeat depth "  "))]
-                          (str "{\n" indent "  " pad
-                               (clojure.string/join (str ",\n" indent "  " pad)
-                                                    (map (fn [[k val]]
-                                                           (str (escape-string (name k))
-                                                                ": "
-                                                                (dumps-value val indent sort-keys item-sep kv-sep (inc depth))))
-                                                         entries))
-                               "\n" indent pad "}"))
-                        (str "{" (clojure.string/join (str (or item-sep ", "))
-                                                      (map (fn [[k val]]
-                                                             (str (escape-string (name k))
-                                                                  (or kv-sep ": ")
-                                                                  (dumps-value val indent sort-keys item-sep kv-sep (inc depth))))
-                                                           entries)) "}"))))
-    (sequential? v) (if (empty? v)
-                      "[]"
-                      (if indent
-                        (let [pad (apply str (repeat depth "  "))]
-                          (str "[\n" indent "  " pad
-                               (clojure.string/join (str ",\n" indent "  " pad)
-                                                    (map #(dumps-value % indent sort-keys item-sep kv-sep (inc depth)) v))
-                               "\n" indent pad "]"))
-                        (str "[" (clojure.string/join (or item-sep ", ")
-                                                      (map #(dumps-value % indent sort-keys item-sep kv-sep (inc depth)) v)) "]")))
-    :else (str v)))
+    (nil? v)     "null"
+    (boolean? v) (str v)
+    (integer? v) (str v)
+    (float? v)   (float-string v)
+    (ratio? v)   (float-string (double v))
+    (decimal? v) (str v)))
+
+(defn- key-string [k]
+  (cond
+    (string? k) k
+    (instance? clojure.lang.Named k) (name k)
+    :else (or (scalar-string k)
+              (throw (ex-info (str "keys must be strings, named values, numbers, booleans or nil, not "
+                                   (type k))
+                              {:key k})))))
+
+(defn- wrap-items [open close items {:keys [indent item-sep]} depth]
+  (if (empty? items)
+    (str open close)
+    (let [newline-at #(when indent (apply str "\n" (repeat % indent)))
+          inner (newline-at (inc depth))]
+      (str open inner
+           (clojure.string/join (str item-sep inner) items)
+           (newline-at depth) close))))
+
+(defn- dumps-value [v {:keys [sort-keys kv-sep ensure-ascii] :as opts} depth]
+  (cond
+    (string? v) (escape-string v ensure-ascii)
+    (map? v) (wrap-items "{" "}"
+                         (map (fn [[k item]]
+                                (str (escape-string (key-string k) ensure-ascii)
+                                     kv-sep
+                                     (dumps-value item opts (inc depth))))
+                              (if sort-keys (sort-by key v) v))
+                         opts depth)
+    (sequential? v) (wrap-items "[" "]"
+                                (map #(dumps-value % opts (inc depth)) v)
+                                opts depth)
+    :else (or (scalar-string v)
+              (throw (ex-info (str "Object of type " (type v) " is not JSON serializable")
+                              {:value v})))))
 
 (defn dumps
-  ([obj] (dumps obj nil nil nil nil))
-  ([obj & {:keys [indent sort-keys separators]}]
-   (let [[item-sep kv-sep] (or separators [nil nil])
-         indent-str (when indent (apply str (repeat indent " ")))]
-     (dumps-value obj indent-str sort-keys item-sep kv-sep 0))))
+  "Serialize obj to a JSON string. :indent is a number of spaces or a
+  string repeated per nesting level. :separators is [item-separator
+  key-separator]. With :ensure-ascii true, the default, all characters
+  outside printable ASCII are escaped. NaN and infinities are written as
+  NaN, Infinity and -Infinity."
+  [obj & {:keys [indent sort-keys separators ensure-ascii]
+          :or {ensure-ascii true}}]
+  (let [[item-sep kv-sep] separators]
+    (dumps-value obj
+                 {:indent (if (integer? indent) (apply str (repeat indent " ")) indent)
+                  :sort-keys sort-keys
+                  :item-sep (or item-sep (if indent "," ", "))
+                  :kv-sep (or kv-sep ": ")
+                  :ensure-ascii ensure-ascii}
+                 0)))
 
 (defn dump [obj f & opts]
   (.write f ^String (apply dumps obj opts)))
 
 (defn- skip-ws [^String s ^long i]
   (loop [j i]
-    (if (and (< j (count s)) (Character/isWhitespace (.charAt s j)))
+    (if (and (< j (count s)) (contains? #{\space \tab \newline \return} (.charAt s j)))
       (recur (inc j))
       j)))
 
 (defn- parse-string [^String s ^long start]
+  (when-not (= (.charAt s start) \")
+    (throw (ex-info "Expected a string in double quotes" {:pos start})))
   (let [sb (StringBuilder.)]
     (loop [i (inc start)]
       (if (>= i (count s))
@@ -103,28 +137,29 @@
                                       \t \tab
                                       \b \backspace
                                       \f \formfeed
-                                      \u (let [hex (subs s (+ i 2) (+ i 6))
-                                               code (Integer/parseInt hex 16)]
-                                           (char code))
-                                      nc))
+                                      \u (let [hex (subs s (+ i 2) (+ i 6))]
+                                           (when-not (re-matches #"[0-9a-fA-F]{4}" hex)
+                                             (throw (ex-info "Invalid \\uXXXX escape" {:pos i})))
+                                           (char (Integer/parseInt hex 16)))
+                                      (throw (ex-info "Invalid \\escape" {:pos i}))))
                         (if (= nc \u)
                           (recur (+ i 6))
                           (recur (+ i 2))))
+            (< (int c) 32) (throw (ex-info "Invalid control character" {:pos i}))
             :else      (do (.append sb c) (recur (inc i)))))))))
 
+(def ^:private number-re
+  #"(-?(?:0|[1-9][0-9]*))(\.[0-9]+)?([eE][-+]?[0-9]+)?")
+
 (defn- parse-number [^String s ^long i]
-  (let [j (loop [j i]
-             (if (and (< j (count s))
-                      (let [c (.charAt s j)]
-                        (or (Character/isDigit c) (= c \.) (= c \-) (= c \+)
-                            (= c \e) (= c \E))))
-               (recur (inc j))
-               j))
-        token (subs s i j)]
-    (if (or (clojure.string/includes? token ".") (clojure.string/includes? token "e")
-            (clojure.string/includes? token "E"))
-      [(Double/parseDouble token) j]
-      [(Long/parseLong token) j])))
+  (let [m (doto (re-matcher number-re s) (.region i (count s)))]
+    (when-not (.lookingAt m)
+      (throw (ex-info "Invalid number" {:pos i})))
+    [(if (or (.group m 2) (.group m 3))
+       (Double/parseDouble (.group m))
+       (let [n (BigInteger. (.group m 1))]
+         (if (< (.bitLength n) 64) (.longValue n) (bigint n))))
+     (.end m)]))
 
 (declare parse-value)
 
@@ -170,7 +205,10 @@
         (= c \t) (if (= (subs s i (+ i 4)) "true")  [true  (+ i 4)] (throw (ex-info "Invalid token" {})))
         (= c \f) (if (= (subs s i (+ i 5)) "false") [false (+ i 5)] (throw (ex-info "Invalid token" {})))
         (= c \n) (if (= (subs s i (+ i 4)) "null")  [nil   (+ i 4)] (throw (ex-info "Invalid token" {})))
-        (or (= c \-) (Character/isDigit c)) (parse-number s i)
+        (.startsWith s "NaN" i)       [##NaN (+ i 3)]
+        (.startsWith s "Infinity" i)  [##Inf (+ i 8)]
+        (.startsWith s "-Infinity" i) [##-Inf (+ i 9)]
+        (or (= c \-) (<= (int \0) (int c) (int \9))) (parse-number s i)
         :else (throw (ex-info (str "Unexpected character: " c) {:pos i}))))))
 
 (defn loads [s]
