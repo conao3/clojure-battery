@@ -12,8 +12,12 @@
 (defn any [iterable]
   (boolean (some identity iterable)))
 
+(defn- radix-string [x prefix radix]
+  (let [n (biginteger x)]
+    (str (when (neg? n) "-") prefix (.toString (.abs n) radix))))
+
 (defn bin [x]
-  (str "0b" (Long/toBinaryString (long x))))
+  (radix-string x "0b" 2))
 
 (defn bool [x]
   (boolean x))
@@ -69,7 +73,7 @@
   (clojure.core/hash x))
 
 (defn hex [x]
-  (str "0x" (Long/toHexString (long x))))
+  (radix-string x "0x" 16))
 
 (defn id [x]
   (System/identityHashCode x))
@@ -130,7 +134,7 @@
    (if (seq it) (first it) default)))
 
 (defn oct [x]
-  (str "0o" (Long/toOctalString (long x))))
+  (radix-string x "0o" 8))
 
 (defn ord
   "Return the Unicode code point of a JVM character or a string containing
@@ -144,7 +148,12 @@
 
 (defn pow
   ([base exp] (Math/pow (double base) (double exp)))
-  ([base exp mod] (clojure.core/mod (long (Math/pow (double base) (double exp))) (long mod))))
+  ([base exp modulus]
+   (when-not (every? integer? [base exp modulus])
+     (throw (ex-info "Three-argument pow requires integers" {})))
+   (let [m (biginteger modulus)
+         result (.modPow (biginteger base) (biginteger exp) (.abs m))]
+     (if (and (neg? m) (pos? result)) (.add result m) result))))
 
 (defn range
   ([stop] (clojure.core/range stop))
@@ -163,10 +172,20 @@
   (clojure.core/reverse iterable))
 
 (defn round
-  ([x] (Math/round (double x)))
+  ([x] (if (integer? x) x (bigint (Math/rint (double x)))))
   ([x ndigits]
-   (let [factor (Math/pow 10.0 ndigits)]
-     (/ (Math/round (* (double x) factor)) factor))))
+   (if (integer? x)
+     (if (neg? ndigits)
+       (.toBigInteger (.setScale (bigdec x) ndigits java.math.RoundingMode/HALF_EVEN))
+       x)
+     ;; Round the exact binary value, including values just below a decimal tie.
+     (let [value (double x)]
+       (cond
+         (or (> ndigits 323) (not (Double/isFinite value))) value
+         (< ndigits -308) (Math/copySign 0.0 value)
+         :else (Math/copySign (.doubleValue (.setScale (BigDecimal. value) ndigits
+                                                       java.math.RoundingMode/HALF_EVEN))
+                              value))))))
 
 (defn setattr [obj name value]
   (if (map? obj)

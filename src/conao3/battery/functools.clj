@@ -36,11 +36,15 @@
          [:wrapped]     f
          (let [k (vec args)]
            (if-let [[_ v] (find @cache k)]
-             (do (swap! hits inc) v)
+             (do
+               (swap! hits inc)
+               (when maxsize
+                 (swap! order #(conj (filterv (partial not= k) %) k)))
+               v)
              (let [result (apply f args)]
                (swap! misses inc)
                (swap! cache assoc k result)
-               (swap! order conj k)
+               (when maxsize (swap! order conj k))
                (when (and maxsize (> (count @cache) maxsize))
                  (let [evict (first @order)]
                    (swap! order (comp vec rest))

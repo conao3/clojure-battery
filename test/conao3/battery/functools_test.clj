@@ -109,7 +109,10 @@
     (t/is (= 2 @call-count))
     (f 3)
     (f 1)
-    (t/is (>= @call-count 3))))
+    (t/is (= 3 @call-count))
+    (f 2)
+    (t/is (= 4 @call-count))
+    (t/is (= {:hits 2 :misses 4 :maxsize 2 :currsize 2} (f :cache-info)))))
 
 (t/deftest test-lru-cache-multi-args
   (let [f (functools/lru-cache (fn [a b] (+ a b)))]

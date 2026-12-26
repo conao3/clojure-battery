@@ -1,4 +1,5 @@
-(ns conao3.battery.json)
+(ns conao3.battery.json
+  (:require [clojure.string]))
 
 (defn- escape-string [s ensure-ascii]
   (let [sb (StringBuilder.)]

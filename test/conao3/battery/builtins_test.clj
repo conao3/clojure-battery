@@ -63,6 +63,21 @@
   (t/is (= 5 (b/max 1 3 5 2 4)))
   (t/is (= 1 (b/min 1 3 5 2 4))))
 
+(t/deftest test-negative-radix
+  (t/is (= "-0b1010" (b/bin -10)))
+  (t/is (= "-0xff" (b/hex -255)))
+  (t/is (= "-0o377" (b/oct -255)))
+  (t/is (= "-0x8000000000000000" (b/hex Long/MIN_VALUE))))
+
+(t/deftest test-modular-pow
+  (t/is (= 36 (b/pow 2 1000 97)))
+  (t/is (= 4 (b/pow 3 -1 11)))
+  (t/is (= -6 (b/pow 3 -2 -11)))
+  (t/is (= 0 (b/pow 2 3 -4)))
+  (t/is (thrown? ArithmeticException (b/pow 2 -1 4)))
+  (t/is (thrown? ArithmeticException (b/pow 2 3 0)))
+  (t/is (thrown? ExceptionInfo (b/pow 2.0 3 4))))
+
 (t/deftest test-pow
   (t/is (= 8.0 (b/pow 2 3)))
   (t/is (= 2.0 (b/pow 8 1/3)))
@@ -76,6 +91,12 @@
 
 (t/deftest test-reversed
   (t/is (= [3 2 1] (vec (b/reversed [1 2 3])))))
+
+(t/deftest test-round-ties-to-even
+  (t/is (= [2 4 -2 -4] (mapv b/round [2.5 3.5 -2.5 -3.5])))
+  (t/is (= 1.2 (b/round 1.25 1)))
+  (t/is (= 2.67 (b/round 2.675 2)))
+  (t/is (= 200 (b/round 250 -2))))
 
 (t/deftest test-round
   (t/is (= 3 (b/round 3.4)))

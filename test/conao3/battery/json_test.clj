@@ -2,8 +2,22 @@
 
 (ns conao3.battery.json-test
   (:require
+   [clojure.string]
    [clojure.test :as t]
    [conao3.battery.json :as json-m]))
+
+(t/deftest test-cold-load
+  ;; clojure.main can preload clojure.string. Isolate namespace changes in a child JVM.
+  (let [expr "(dosync (alter @#'clojure.core/*loaded-libs* disj 'clojure.string))
+              (require 'conao3.battery.json)
+              (assert (contains? (loaded-libs) 'clojure.string))
+              (assert (= \"[1.0, 2]\" (conao3.battery.json/dumps [1.0 2])))"
+        process (-> (ProcessBuilder. ["java" "-cp" (System/getProperty "java.class.path")
+                                      "clojure.main" "-e" expr])
+                    (.redirectErrorStream true)
+                    (.start))
+        output (slurp (.getInputStream process))]
+    (t/is (zero? (.waitFor process)) output)))
 
 (t/deftest test-dumps-primitives
   (t/is (= "null" (json-m/dumps nil)))
