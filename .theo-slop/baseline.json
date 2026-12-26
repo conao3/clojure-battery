@@ -1,0 +1,190 @@
+{
+  "base": "674ae835fc681269a065828998adc7fb0d33c17e",
+  "environment": "Codex Cloud Linux, OpenJDK 21.0.13, 4 CPU quota. No clojure, clj, bb, lein or mvn on initial PATH.",
+  "jars": {
+    "clojure-1.12.0.jar": "c45333006441a059ea9fdb1341fc6c1f40b921a10dccd82665311e48a0384763",
+    "core.specs.alpha-0.4.74.jar": "eb73ac08cf49ba840c88ba67beef11336ca554333d9408808d78946e0feb9ddb",
+    "spec.alpha-0.5.238.jar": "94cd99b6ea639641f37af4860a643b6ed399ee5a8be5d717cff0b663c8d75077"
+  },
+  "command": "java -cp 'src:test:/tmp/a26394/*' clojure.main /tmp/a26394/run.clj",
+  "runner": "(require '[clojure.test :as t] '[clojure.java.io :as io])\n(def tests (sort (for [f (file-seq (io/file \"test\")) :when (.endsWith (.getName f) \"_test.clj\")] (second (read-string (slurp f))))))\n(run! require tests)\n(let [r (apply t/run-tests tests)] (System/exit (if (t/successful? r) 0 1)))\n",
+  "method": "10 sequential fresh JVMs timed by Python time.monotonic_ns around subprocess.run. Includes startup and requires. Other VM audit work overlaps some runs.",
+  "runs": [
+    {
+      "run": 1,
+      "wall_ns": 28355326778,
+      "exit_code": 0,
+      "tests": 3568,
+      "assertions": 26317,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "run": 2,
+      "wall_ns": 30536899786,
+      "exit_code": 0,
+      "tests": 3568,
+      "assertions": 26321,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "run": 3,
+      "wall_ns": 37585616181,
+      "exit_code": 0,
+      "tests": 3568,
+      "assertions": 26319,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "run": 4,
+      "wall_ns": 29676254244,
+      "exit_code": 0,
+      "tests": 3568,
+      "assertions": 26325,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "run": 5,
+      "wall_ns": 28993687402,
+      "exit_code": 0,
+      "tests": 3568,
+      "assertions": 26323,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "run": 6,
+      "wall_ns": 38480522221,
+      "exit_code": 0,
+      "tests": 3568,
+      "assertions": 26322,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "run": 7,
+      "wall_ns": 35134695961,
+      "exit_code": 0,
+      "tests": 3568,
+      "assertions": 26320,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "run": 8,
+      "wall_ns": 31308488889,
+      "exit_code": 0,
+      "tests": 3568,
+      "assertions": 26319,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "run": 9,
+      "wall_ns": 25504563091,
+      "exit_code": 0,
+      "tests": 3568,
+      "assertions": 26322,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "run": 10,
+      "wall_ns": 29532251882,
+      "exit_code": 0,
+      "tests": 3568,
+      "assertions": 26319,
+      "failures": 0,
+      "errors": 0
+    }
+  ],
+  "median_wall_ns": 30106577015.0,
+  "mean_wall_ns": 31510830643.5,
+  "min_wall_ns": 25504563091,
+  "max_wall_ns": 38480522221,
+  "after": null,
+  "abab": null,
+  "reason": "Audit only. No alternate implementation.",
+  "public_vars": 1165,
+  "profile": {
+    "method": "Separate JVM. System/nanoTime around clojure.test/test-var. Includes reporting. Excludes namespace loading.",
+    "assertions": 26320,
+    "slowest": [
+      {
+        "file": "test/conao3/battery/json_test.clj",
+        "line": 9,
+        "name": "test-cold-load",
+        "wall_ns": 3298750381
+      },
+      {
+        "file": "test/conao3/battery/filecmp_test.clj",
+        "line": 210,
+        "name": "test-dircmp-invalid-names",
+        "wall_ns": 769576153
+      },
+      {
+        "file": "test/conao3/battery/sched_test.clj",
+        "line": 8,
+        "name": "test-enter",
+        "wall_ns": 500352861
+      },
+      {
+        "file": "test/conao3/battery/difflib_test.clj",
+        "line": 71,
+        "name": "test-autojunk-one-insert-homogenous-sequence",
+        "wall_ns": 296591808
+      },
+      {
+        "file": "test/conao3/battery/filecmp_test.clj",
+        "line": 199,
+        "name": "test-cmpfiles-invalid-names",
+        "wall_ns": 251845153
+      },
+      {
+        "file": "test/conao3/battery/fnmatch_test.clj",
+        "line": 126,
+        "name": "test-range",
+        "wall_ns": 250309554
+      },
+      {
+        "file": "test/conao3/battery/bisect_test.clj",
+        "line": 199,
+        "name": "test-large-range-python",
+        "wall_ns": 239238169
+      },
+      {
+        "file": "test/conao3/battery/bisect_test.clj",
+        "line": 291,
+        "name": "test-optional-slicing-python",
+        "wall_ns": 230128355
+      },
+      {
+        "file": "test/conao3/battery/difflib_test.clj",
+        "line": 25,
+        "name": "test-with-ascii-one-insert",
+        "wall_ns": 161323664
+      },
+      {
+        "file": "test/conao3/battery/bisect_test.clj",
+        "line": 312,
+        "name": "test-optional-slicing-c",
+        "wall_ns": 145076263
+      },
+      {
+        "file": "test/conao3/battery/argparse_test.clj",
+        "line": 3340,
+        "name": "type-callable-test-failures-no-groups-listargs",
+        "wall_ns": 134855480
+      },
+      {
+        "file": "test/conao3/battery/bisect_test.clj",
+        "line": 217,
+        "name": "test-large-pyrange-python",
+        "wall_ns": 128737510
+      }
+    ]
+  }
+}

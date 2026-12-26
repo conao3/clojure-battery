@@ -1,0 +1,1166 @@
+qualified_var	metadata_kind	arglists	line
+conao3.battery.abc/ABCMeta	var	nil	32
+conao3.battery.abc/abstract?	fn	([f])	10
+conao3.battery.abc/abstractmethod	fn	([f])	5
+conao3.battery.abc/defabstract	macro	([name & args])	23
+conao3.battery.abc/get-abstractmethods	fn	([cls])	15
+conao3.battery.abc/isabstractclass?	fn	([cls])	nil
+conao3.battery.abc/isinstance?	fn	([obj cls])	43
+conao3.battery.abc/issubclass?	fn	([cls subclass])	40
+conao3.battery.abc/register	fn	([cls subclass])	nil
+conao3.battery.abc/subclasshook	fn	([cls subclass])	nil
+conao3.battery.argparse/ONE_OR_MORE	var	nil	7
+conao3.battery.argparse/OPTIONAL	var	nil	5
+conao3.battery.argparse/REMAINDER	var	nil	8
+conao3.battery.argparse/SUPPRESS	var	nil	4
+conao3.battery.argparse/ZERO_OR_MORE	var	nil	6
+conao3.battery.argparse/add-argument	fn	([parser & args])	113
+conao3.battery.argparse/add-mutually-exclusive-group	fn	([parser & {:keys [required], :or {required false}}])	161
+conao3.battery.argparse/get-default	fn	([parser dest])	157
+conao3.battery.argparse/make-parser	fn	([& {:keys [prog description epilog usage add-help prefix-chars argument-default conflict-handler allow-abbrev exit-on-error], :or {add-help true, prefix-chars "-", argument-default nil, conflict-handler "error", allow-abbrev true, exit-on-error true}}])	31
+conao3.battery.argparse/parse-args	fn	([parser args])	492
+conao3.battery.argparse/parse-known-args	fn	([parser args])	203
+conao3.battery.argparse/set-defaults	fn	([parser & {:as new-defaults}])	154
+conao3.battery.argparse/test-dispatch	fn	([test-id])	4165
+conao3.battery.base64/b16decode	fn	([s & {:keys [casefold]}])	187
+conao3.battery.base64/b16encode	fn	([s])	179
+conao3.battery.base64/b32decode	fn	([s & {:keys [casefold map01]}])	231
+conao3.battery.base64/b32encode	fn	([s])	211
+conao3.battery.base64/b64decode	fn	([s & {:keys [altchars validate ignorechars]}])	86
+conao3.battery.base64/b64encode	fn	([s & {:keys [altchars]}])	70
+conao3.battery.base64/decode	fn	([input output])	322
+conao3.battery.base64/decodebytes	fn	([s])	301
+conao3.battery.base64/encode	fn	([input output])	306
+conao3.battery.base64/encodebytes	fn	([s])	285
+conao3.battery.base64/standard-b64decode	fn	([s])	136
+conao3.battery.base64/standard-b64encode	fn	([s])	133
+conao3.battery.base64/urlsafe-b64decode	fn	([s])	170
+conao3.battery.base64/urlsafe-b64encode	fn	([s])	139
+conao3.battery.binascii/a2b-base64	fn	([data])	67
+conao3.battery.binascii/a2b-hex	var	nil	52
+conao3.battery.binascii/b2a-base64	fn	([data] [data newline])	54
+conao3.battery.binascii/b2a-hex	var	nil	42
+conao3.battery.binascii/crc-hqx	fn	([data value])	89
+conao3.battery.binascii/crc32	fn	([data] [data value])	75
+conao3.battery.binascii/hexlify	fn	([data] [data sep] [data sep bytes-per-sep])	20
+conao3.battery.binascii/unhexlify	fn	([hexstr])	44
+conao3.battery.bisect/bisect	var	nil	78
+conao3.battery.bisect/bisect-left	fn	([a x & args])	38
+conao3.battery.bisect/bisect-right	fn	([a x & args])	44
+conao3.battery.bisect/insort	var	nil	77
+conao3.battery.bisect/insort-left	fn	([a x & args])	65
+conao3.battery.bisect/insort-right	fn	([a x & args])	71
+conao3.battery.builtins/abs	fn	([x])	6
+conao3.battery.builtins/all	fn	([iterable])	9
+conao3.battery.builtins/any	fn	([iterable])	12
+conao3.battery.builtins/bin	fn	([x])	19
+conao3.battery.builtins/bool	fn	([x])	22
+conao3.battery.builtins/callable?	fn	([obj])	25
+conao3.battery.builtins/chr	fn	([i])	28
+conao3.battery.builtins/divmod	fn	([a b])	38
+conao3.battery.builtins/enumerate	fn	([iterable] [iterable start])	44
+conao3.battery.builtins/filter	fn	([pred iterable])	49
+conao3.battery.builtins/format	fn	([value fmt-spec])	52
+conao3.battery.builtins/getattr	fn	([obj name] [obj name default])	57
+conao3.battery.builtins/hasattr	fn	([obj name])	69
+conao3.battery.builtins/hash	fn	([x])	72
+conao3.battery.builtins/hex	fn	([x])	75
+conao3.battery.builtins/id	fn	([x])	78
+conao3.battery.builtins/input	fn	([] [prompt])	81
+conao3.battery.builtins/isinstance	fn	([obj cls])	88
+conao3.battery.builtins/issubclass	fn	([cls parent])	91
+conao3.battery.builtins/iter	fn	([iterable] [callable sentinel])	94
+conao3.battery.builtins/len	fn	([x])	102
+conao3.battery.builtins/map	fn	([f & iterables])	109
+conao3.battery.builtins/max	fn	([iterable] [iterable & args])	115
+conao3.battery.builtins/min	fn	([iterable] [iterable & args])	123
+conao3.battery.builtins/next	fn	([it] [it default])	131
+conao3.battery.builtins/oct	fn	([x])	136
+conao3.battery.builtins/ord	fn	([c])	139
+conao3.battery.builtins/pow	fn	([base exp] [base exp modulus])	149
+conao3.battery.builtins/range	fn	([stop] [start stop] [start stop step])	158
+conao3.battery.builtins/repr	fn	([x])	163
+conao3.battery.builtins/reversed	fn	([iterable])	171
+conao3.battery.builtins/round	fn	([x] [x ndigits])	174
+conao3.battery.builtins/setattr	fn	([obj name value])	190
+conao3.battery.builtins/sorted	fn	([iterable] [iterable {:keys [key reverse]}])	195
+conao3.battery.builtins/sum	fn	([iterable] [iterable start])	201
+conao3.battery.builtins/vars	fn	([] [obj])	205
+conao3.battery.builtins/zip	fn	([& iterables])	209
+conao3.battery.calendar/firstweekday	fn	([])	5
+conao3.battery.calendar/format	fn	([& _args])	42
+conao3.battery.calendar/isleap	fn	([year])	15
+conao3.battery.calendar/leapdays	fn	([y1 y2])	31
+conao3.battery.calendar/main	fn	([& args])	46
+conao3.battery.calendar/monthrange	fn	([year month])	21
+conao3.battery.calendar/setfirstweekday	fn	([weekday])	9
+conao3.battery.calendar/timegm	fn	([[year month day hour minute second]])	35
+conao3.battery.cmd/make-cmd	fn	([handlers eof-handler])	3
+conao3.battery.cmd/run-cmdloop	fn	([cmd stdin-str])	12
+conao3.battery.codecs/->CodecInfo	fn	([name])	43
+conao3.battery.codecs/BOM	var	nil	15
+conao3.battery.codecs/BOM_UTF16	var	nil	13
+conao3.battery.codecs/BOM_UTF16_BE	var	nil	10
+conao3.battery.codecs/BOM_UTF16_LE	var	nil	9
+conao3.battery.codecs/BOM_UTF32	var	nil	14
+conao3.battery.codecs/BOM_UTF32_BE	var	nil	12
+conao3.battery.codecs/BOM_UTF32_LE	var	nil	11
+conao3.battery.codecs/BOM_UTF8	var	nil	8
+conao3.battery.codecs/decode	fn	([obj encoding] [obj encoding errors])	99
+conao3.battery.codecs/encode	fn	([obj encoding] [obj encoding errors])	67
+conao3.battery.codecs/getincrementaldecoder	fn	([encoding])	125
+conao3.battery.codecs/getincrementalencoder	fn	([encoding])	128
+conao3.battery.codecs/lookup	fn	([encoding])	45
+conao3.battery.codecs/lookup-error	fn	([name])	140
+conao3.battery.codecs/map->CodecInfo	fn	([m__7997__auto__])	43
+conao3.battery.codecs/register-error	fn	([name fn])	144
+conao3.battery.collections/chain-map	fn	([& maps])	3
+conao3.battery.collections/counter	fn	([coll])	7
+conao3.battery.collections/counter-elements	fn	([c])	15
+conao3.battery.collections/counter-most-common	fn	([c] [c n])	19
+conao3.battery.collections/counter-neg	fn	([c])	33
+conao3.battery.collections/counter-pos	fn	([c])	29
+conao3.battery.collections/counter-subtract	fn	([c1 c2])	23
+conao3.battery.collections/counter-total	fn	([c])	11
+conao3.battery.colorsys/hls-to-rgb	fn	([h l s])	64
+conao3.battery.colorsys/hsv-to-rgb	fn	([h s v])	20
+conao3.battery.colorsys/rgb-to-hls	fn	([r g b])	37
+conao3.battery.colorsys/rgb-to-hsv	fn	([r g b])	3
+conao3.battery.colorsys/rgb-to-yiq	fn	([r g b])	74
+conao3.battery.colorsys/yiq-to-rgb	fn	([y i q])	81
+conao3.battery.configparser/get	fn	([cfg section k] [cfg section k fallback])	64
+conao3.battery.configparser/get-boolean	fn	([cfg section k] [cfg section k fallback])	87
+conao3.battery.configparser/get-float	fn	([cfg section k] [cfg section k fallback])	83
+conao3.battery.configparser/get-int	fn	([cfg section k] [cfg section k fallback])	79
+conao3.battery.configparser/has-option	fn	([cfg section k])	61
+conao3.battery.configparser/has-section	fn	([cfg section])	58
+conao3.battery.configparser/items	fn	([cfg section])	96
+conao3.battery.configparser/read-string	fn	([s])	52
+conao3.battery.configparser/remove-option	fn	([cfg section k])	111
+conao3.battery.configparser/remove-section	fn	([cfg section])	102
+conao3.battery.configparser/sections	fn	([cfg])	55
+conao3.battery.contextlib/abstract-context-manager	fn	([cls])	63
+conao3.battery.contextlib/chdir	fn	([path thunk])	73
+conao3.battery.contextlib/closing	fn	([resource thunk])	16
+conao3.battery.contextlib/context-decorator	fn	([cls])	68
+conao3.battery.contextlib/contextmanager	fn	([f])	39
+conao3.battery.contextlib/exit-stack	fn	([])	45
+conao3.battery.contextlib/nullcontext	fn	([] [enter-result])	24
+conao3.battery.contextlib/redirect-stream	fn	([_from-stream _to-stream thunk])	58
+conao3.battery.contextlib/suppress	fn	([& exception-types])	5
+conao3.battery.contextlib/with-suppress	fn	([exception-types thunk])	29
+conao3.battery.copy/copy	fn	([x])	5
+conao3.battery.copy/deepcopy	fn	([x] [x _memo])	28
+conao3.battery.csv/QUOTE_ALL	var	nil	4
+conao3.battery.csv/QUOTE_MINIMAL	var	nil	3
+conao3.battery.csv/QUOTE_NONE	var	nil	6
+conao3.battery.csv/QUOTE_NONNUMERIC	var	nil	5
+conao3.battery.csv/dict-reader	fn	([lines] [lines opts])	73
+conao3.battery.csv/dict-reader-with-fieldnames	fn	([lines fieldnames] [lines fieldnames opts])	81
+conao3.battery.csv/dict-writer	fn	([out fieldnames] [out fieldnames opts])	87
+conao3.battery.csv/reader	fn	([lines] [lines {:keys [delimiter quotechar], :or {delimiter \,, quotechar \"}}])	35
+conao3.battery.csv/writeheader	fn	([dw])	92
+conao3.battery.csv/writer	fn	([out] [out {:keys [delimiter quotechar quoting lineterminator], :or {delimiter \,, quotechar \", quoting QUOTE_MINIMAL, lineterminator "\r\n"}}])	56
+conao3.battery.csv/writerow	fn	([w row])	62
+conao3.battery.csv/writerow-dict	fn	([dw row])	95
+conao3.battery.csv/writerows	fn	([w rows])	70
+conao3.battery.csv/writerows-dict	fn	([dw rows])	98
+conao3.battery.dataclasses/asdict	fn	([obj])	28
+conao3.battery.dataclasses/astuple	fn	([obj])	32
+conao3.battery.dataclasses/dataclass-registry	var	nil	4
+conao3.battery.dataclasses/defdata	macro	([name field-syms])	9
+conao3.battery.dataclasses/field	fn	([& {:keys [default default-factory]}])	40
+conao3.battery.dataclasses/fields	fn	([obj])	22
+conao3.battery.dataclasses/is-dataclass?	fn	([obj])	16
+conao3.battery.dataclasses/register-dataclass!	fn	([cls])	6
+conao3.battery.dataclasses/replace	fn	([obj changes])	36
+conao3.battery.datetime/->Date	fn	([_ld])	38
+conao3.battery.datetime/->DateTime	fn	([_ldt])	52
+conao3.battery.datetime/->Time	fn	([_lt])	45
+conao3.battery.datetime/->Timedelta	fn	([days seconds microseconds])	64
+conao3.battery.datetime/IDate	var	nil	26
+conao3.battery.datetime/ITime	var	nil	32
+conao3.battery.datetime/date	fn	([year month day] [ld])	94
+conao3.battery.datetime/date-add-timedelta	fn	([d td])	135
+conao3.battery.datetime/date-fromisoformat	fn	([s])	107
+conao3.battery.datetime/date-fromordinal	fn	([n])	101
+conao3.battery.datetime/date-fromtimestamp	fn	([ts])	104
+conao3.battery.datetime/date-isoformat	fn	([d])	119
+conao3.battery.datetime/date-isoweekday	fn	([d])	116
+conao3.battery.datetime/date-max	var	nil	223
+conao3.battery.datetime/date-min	var	nil	222
+conao3.battery.datetime/date-replace	fn	([d & {:keys [year month day]}])	125
+conao3.battery.datetime/date-strftime	fn	([d fmt])	122
+conao3.battery.datetime/date-sub	fn	([d1 d2])	131
+conao3.battery.datetime/date-sub-timedelta	fn	([d td])	138
+conao3.battery.datetime/date-today	fn	([])	98
+conao3.battery.datetime/date-toordinal	fn	([d])	110
+conao3.battery.datetime/date-weekday	fn	([d])	113
+conao3.battery.datetime/datetime	fn	([year month day] [year month day hour] [year month day hour minute] [year month day hour minute second] [year month day hour minute second microsecond])	172
+conao3.battery.datetime/datetime-add-timedelta	fn	([dt td])	201
+conao3.battery.datetime/datetime-date	fn	([dt])	195
+conao3.battery.datetime/datetime-fromisoformat	fn	([s])	183
+conao3.battery.datetime/datetime-isoformat	fn	([dt])	189
+conao3.battery.datetime/datetime-max	var	nil	225
+conao3.battery.datetime/datetime-min	var	nil	224
+conao3.battery.datetime/datetime-now	fn	([])	180
+conao3.battery.datetime/datetime-strftime	fn	([dt fmt])	192
+conao3.battery.datetime/datetime-strptime	fn	([s fmt])	186
+conao3.battery.datetime/datetime-sub	fn	([dt1 dt2])	213
+conao3.battery.datetime/datetime-sub-timedelta	fn	([dt td])	207
+conao3.battery.datetime/datetime-time	fn	([dt])	198
+conao3.battery.datetime/get-day	fn	([this])	nil
+conao3.battery.datetime/get-hour	fn	([this])	nil
+conao3.battery.datetime/get-microsecond	fn	([this])	nil
+conao3.battery.datetime/get-minute	fn	([this])	nil
+conao3.battery.datetime/get-month	fn	([this])	nil
+conao3.battery.datetime/get-second	fn	([this])	nil
+conao3.battery.datetime/get-year	fn	([this])	nil
+conao3.battery.datetime/map->Date	fn	([m__7997__auto__])	38
+conao3.battery.datetime/map->DateTime	fn	([m__7997__auto__])	52
+conao3.battery.datetime/map->Time	fn	([m__7997__auto__])	45
+conao3.battery.datetime/map->Timedelta	fn	([m__7997__auto__])	64
+conao3.battery.datetime/time	fn	([] [hour] [hour minute] [hour minute second] [hour minute second microsecond])	154
+conao3.battery.datetime/time-isoformat	fn	([t])	162
+conao3.battery.datetime/time-strftime	fn	([t fmt])	169
+conao3.battery.datetime/timedelta	fn	([] [days] [days seconds] [days seconds microseconds] [days seconds microseconds milliseconds] [days seconds microseconds milliseconds minutes] [days seconds microseconds milliseconds minutes hours] [days seconds microseconds milliseconds minutes hours weeks])	76
+conao3.battery.datetime/timedelta-add	fn	([td1 td2])	141
+conao3.battery.datetime/timedelta-max	var	nil	227
+conao3.battery.datetime/timedelta-min	var	nil	226
+conao3.battery.datetime/timedelta-neg	fn	([td])	151
+conao3.battery.datetime/timedelta-sub	fn	([td1 td2])	146
+conao3.battery.datetime/timedelta-total-seconds	fn	([td])	89
+conao3.battery.datetime/to-local-date	fn	([this])	nil
+conao3.battery.decimal/->Decimal	fn	([_bd _sign])	30
+conao3.battery.decimal/ROUND_05UP	var	nil	12
+conao3.battery.decimal/ROUND_CEILING	var	nil	7
+conao3.battery.decimal/ROUND_DOWN	var	nil	6
+conao3.battery.decimal/ROUND_FLOOR	var	nil	8
+conao3.battery.decimal/ROUND_HALF_DOWN	var	nil	10
+conao3.battery.decimal/ROUND_HALF_EVEN	var	nil	11
+conao3.battery.decimal/ROUND_HALF_UP	var	nil	9
+conao3.battery.decimal/ROUND_UP	var	nil	5
+conao3.battery.decimal/as-tuple	fn	([d])	171
+conao3.battery.decimal/decimal	fn	([x])	43
+conao3.battery.decimal/decimal-abs	fn	([a])	96
+conao3.battery.decimal/decimal-add	fn	([a b])	63
+conao3.battery.decimal/decimal-compare	fn	([a b])	99
+conao3.battery.decimal/decimal-div	fn	([a b])	72
+conao3.battery.decimal/decimal-eq	fn	([a b])	102
+conao3.battery.decimal/decimal-float	fn	([d])	168
+conao3.battery.decimal/decimal-floordiv	fn	([a b])	79
+conao3.battery.decimal/decimal-ge	fn	([a b])	114
+conao3.battery.decimal/decimal-gt	fn	([a b])	111
+conao3.battery.decimal/decimal-int	fn	([d])	165
+conao3.battery.decimal/decimal-le	fn	([a b])	108
+conao3.battery.decimal/decimal-lt	fn	([a b])	105
+conao3.battery.decimal/decimal-mul	fn	([a b])	69
+conao3.battery.decimal/decimal-neg	fn	([a])	88
+conao3.battery.decimal/decimal-pow	fn	([a b])	82
+conao3.battery.decimal/decimal-rem	fn	([a b])	76
+conao3.battery.decimal/decimal-repr	fn	([d])	120
+conao3.battery.decimal/decimal-str	fn	([d])	117
+conao3.battery.decimal/decimal-sub	fn	([a b])	66
+conao3.battery.decimal/getcontext	fn	([])	16
+conao3.battery.decimal/is-finite	fn	([d])	134
+conao3.battery.decimal/is-infinite	fn	([d])	131
+conao3.battery.decimal/is-nan	fn	([d])	126
+conao3.battery.decimal/is-signed	fn	([d])	123
+conao3.battery.decimal/ln	fn	([d])	157
+conao3.battery.decimal/log10	fn	([d])	161
+conao3.battery.decimal/map->Decimal	fn	([m__7997__auto__])	30
+conao3.battery.decimal/quantize	fn	([d exp] [d exp rounding])	140
+conao3.battery.decimal/setcontext!	fn	([ctx])	18
+conao3.battery.decimal/sign	fn	([d])	137
+conao3.battery.decimal/sqrt	fn	([d])	154
+conao3.battery.decimal/to-integral-value	fn	([d] [d rounding])	148
+conao3.battery.difflib/context-diff	fn	([a b & args])	268
+conao3.battery.difflib/diff-bytes	fn	([dfunc a b & args])	316
+conao3.battery.difflib/differ-compare	fn	([a b])	431
+conao3.battery.difflib/get-close-matches	fn	([word possibilities] [word possibilities n] [word possibilities n cutoff])	343
+conao3.battery.difflib/html-diff	fn	([])	448
+conao3.battery.difflib/html-diff-make-file	fn	([_ fromlines tolines & {:keys [fromdesc todesc context numlines charset], :or {fromdesc "", todesc "", context true, numlines 5, charset "utf-8"}}])	450
+conao3.battery.difflib/html-diff-make-table	fn	([_ fromlines tolines & {:keys [fromdesc todesc context numlines], :or {fromdesc "", todesc "", context true, numlines 5}}])	455
+conao3.battery.difflib/is-character-junk	fn	([ch] [ch _])	13
+conao3.battery.difflib/is-line-junk	fn	([line] [line _])	7
+conao3.battery.difflib/next-value	fn	([iter])	209
+conao3.battery.difflib/restore	fn	([delta which])	361
+conao3.battery.difflib/sequence-matcher	fn	([& args])	111
+conao3.battery.difflib/sequence-matcher-bjunk	fn	([sm])	163
+conao3.battery.difflib/sequence-matcher-bpopular	fn	([sm])	162
+conao3.battery.difflib/sequence-matcher-find-longest-match	fn	([sm] [sm alo ahi blo bhi])	165
+conao3.battery.difflib/sequence-matcher-get-grouped-opcodes	fn	([sm] [sm n])	173
+conao3.battery.difflib/sequence-matcher-get-matching-blocks	fn	([sm])	127
+conao3.battery.difflib/sequence-matcher-get-opcodes	fn	([sm])	132
+conao3.battery.difflib/sequence-matcher-quick-ratio	fn	([sm])	144
+conao3.battery.difflib/sequence-matcher-ratio	fn	([sm])	138
+conao3.battery.difflib/sequence-matcher-real-quick-ratio	fn	([sm])	157
+conao3.battery.difflib/unified-diff	fn	([a b & args])	226
+conao3.battery.enum/->EnumMember	fn	([enum-name member-name value])	5
+conao3.battery.enum/auto	fn	([])	15
+conao3.battery.enum/defenum	macro	([enum-name & pairs])	19
+conao3.battery.enum/enum-name	fn	([member])	36
+conao3.battery.enum/enum-registry	var	nil	3
+conao3.battery.enum/from-value	fn	([enum val])	44
+conao3.battery.enum/is-enum?	fn	([obj])	32
+conao3.battery.enum/map->EnumMember	fn	([m__7997__auto__])	5
+conao3.battery.enum/members	fn	([enum])	48
+conao3.battery.enum/register-enum!	fn	([cls])	10
+conao3.battery.enum/unique	fn	([enum])	52
+conao3.battery.enum/value	fn	([member])	40
+conao3.battery.errno/E2BIG	var	nil	11
+conao3.battery.errno/EACCES	var	nil	18
+conao3.battery.errno/EADDRINUSE	var	nil	67
+conao3.battery.errno/EADDRNOTAVAIL	var	nil	68
+conao3.battery.errno/EAFNOSUPPORT	var	nil	66
+conao3.battery.errno/EAGAIN	var	nil	15
+conao3.battery.errno/EALREADY	var	nil	83
+conao3.battery.errno/EBADF	var	nil	13
+conao3.battery.errno/EBADMSG	var	nil	55
+conao3.battery.errno/EBUSY	var	nil	20
+conao3.battery.errno/ECHILD	var	nil	14
+conao3.battery.errno/ECONNABORTED	var	nil	72
+conao3.battery.errno/ECONNREFUSED	var	nil	80
+conao3.battery.errno/ECONNRESET	var	nil	73
+conao3.battery.errno/EDEADLK	var	nil	38
+conao3.battery.errno/EDEADLOCK	var	nil	39
+conao3.battery.errno/EDESTADDRREQ	var	nil	59
+conao3.battery.errno/EDOM	var	nil	36
+conao3.battery.errno/EEXIST	var	nil	21
+conao3.battery.errno/EFAULT	var	nil	19
+conao3.battery.errno/EFBIG	var	nil	30
+conao3.battery.errno/EHOSTDOWN	var	nil	81
+conao3.battery.errno/EHOSTUNREACH	var	nil	82
+conao3.battery.errno/EIDRM	var	nil	46
+conao3.battery.errno/EINPROGRESS	var	nil	84
+conao3.battery.errno/EINTR	var	nil	8
+conao3.battery.errno/EINVAL	var	nil	26
+conao3.battery.errno/EIO	var	nil	9
+conao3.battery.errno/EISCONN	var	nil	75
+conao3.battery.errno/EISDIR	var	nil	25
+conao3.battery.errno/ELOOP	var	nil	44
+conao3.battery.errno/EMFILE	var	nil	28
+conao3.battery.errno/EMLINK	var	nil	34
+conao3.battery.errno/EMSGSIZE	var	nil	60
+conao3.battery.errno/EMULTIHOP	var	nil	54
+conao3.battery.errno/ENAMETOOLONG	var	nil	40
+conao3.battery.errno/ENETDOWN	var	nil	69
+conao3.battery.errno/ENETRESET	var	nil	71
+conao3.battery.errno/ENETUNREACH	var	nil	70
+conao3.battery.errno/ENFILE	var	nil	27
+conao3.battery.errno/ENOBUFS	var	nil	74
+conao3.battery.errno/ENODATA	var	nil	48
+conao3.battery.errno/ENODEV	var	nil	23
+conao3.battery.errno/ENOENT	var	nil	6
+conao3.battery.errno/ENOEXEC	var	nil	12
+conao3.battery.errno/ENOLCK	var	nil	41
+conao3.battery.errno/ENOLINK	var	nil	52
+conao3.battery.errno/ENOMEM	var	nil	17
+conao3.battery.errno/ENOMSG	var	nil	45
+conao3.battery.errno/ENOPROTOOPT	var	nil	62
+conao3.battery.errno/ENOSPC	var	nil	31
+conao3.battery.errno/ENOSR	var	nil	50
+conao3.battery.errno/ENOSTR	var	nil	47
+conao3.battery.errno/ENOSYS	var	nil	42
+conao3.battery.errno/ENOTCONN	var	nil	76
+conao3.battery.errno/ENOTDIR	var	nil	24
+conao3.battery.errno/ENOTEMPTY	var	nil	43
+conao3.battery.errno/ENOTSOCK	var	nil	58
+conao3.battery.errno/ENOTTY	var	nil	29
+conao3.battery.errno/ENXIO	var	nil	10
+conao3.battery.errno/EOPNOTSUPP	var	nil	65
+conao3.battery.errno/EOVERFLOW	var	nil	56
+conao3.battery.errno/EPERM	var	nil	5
+conao3.battery.errno/EPIPE	var	nil	35
+conao3.battery.errno/EPROTO	var	nil	53
+conao3.battery.errno/EPROTONOSUPPORT	var	nil	63
+conao3.battery.errno/EPROTOTYPE	var	nil	61
+conao3.battery.errno/ERANGE	var	nil	37
+conao3.battery.errno/EREMOTE	var	nil	51
+conao3.battery.errno/EROFS	var	nil	33
+conao3.battery.errno/ESHUTDOWN	var	nil	77
+conao3.battery.errno/ESOCKTNOSUPPORT	var	nil	64
+conao3.battery.errno/ESPIPE	var	nil	32
+conao3.battery.errno/ESRCH	var	nil	7
+conao3.battery.errno/ESTALE	var	nil	85
+conao3.battery.errno/ETIME	var	nil	49
+conao3.battery.errno/ETIMEDOUT	var	nil	79
+conao3.battery.errno/ETOOMANYREFS	var	nil	78
+conao3.battery.errno/EUSERS	var	nil	57
+conao3.battery.errno/EWOULDBLOCK	var	nil	16
+conao3.battery.errno/EXDEV	var	nil	22
+conao3.battery.errno/errorcode	var	nil	87
+conao3.battery.errno/strerror	fn	([n])	134
+conao3.battery.filecmp/_cache	var	nil	11
+conao3.battery.filecmp/clear-cache	fn	([])	39
+conao3.battery.filecmp/cmp	fn	([f1 f2] [f1 f2 shallow])	25
+conao3.battery.filecmp/cmpfiles	fn	([a b common] [a b common shallow])	48
+conao3.battery.filecmp/default-ignores	var	nil	9
+conao3.battery.filecmp/dircmp	fn	([a b & options])	104
+conao3.battery.fileinput/FileInput	fn	([& opts])	68
+conao3.battery.fileinput/__all__	var	nil	22
+conao3.battery.fileinput/_state	var	nil	20
+conao3.battery.fileinput/close	fn	([])	94
+conao3.battery.fileinput/default-state	var	nil	4
+conao3.battery.fileinput/file-input	fn	([& {:keys [files inplace backup mode openhook encoding errors], :as _opts}])	53
+conao3.battery.fileinput/filelineno	fn	([])	114
+conao3.battery.fileinput/filename	fn	([])	106
+conao3.battery.fileinput/fileno	fn	([])	118
+conao3.battery.fileinput/hook-compressed	fn	([filename mode & {:keys [errors], :as _opts}])	130
+conao3.battery.fileinput/hook-encoded	fn	([encoding & {:keys [errors], :or {errors nil}}])	136
+conao3.battery.fileinput/input	fn	([& {:keys [files inplace backup mode openhook encoding errors], :as opts}])	72
+conao3.battery.fileinput/isfirstline	fn	([])	122
+conao3.battery.fileinput/isstdin	fn	([])	126
+conao3.battery.fileinput/lineno	fn	([])	110
+conao3.battery.fileinput/nextfile	fn	([])	102
+conao3.battery.fnmatch/_translate	fn	([pat star any])	57
+conao3.battery.fnmatch/filter	fn	([names pat])	149
+conao3.battery.fnmatch/filterfalse	fn	([names pat])	156
+conao3.battery.fnmatch/fnmatch	fn	([name pat])	143
+conao3.battery.fnmatch/fnmatchcase	fn	([name pat])	137
+conao3.battery.fnmatch/translate	fn	([pat])	110
+conao3.battery.fractions/as-integer-ratio	fn	([f])	97
+conao3.battery.fractions/components	fn	([f])	45
+conao3.battery.fractions/fraction	fn	([] [n] [n d])	24
+conao3.battery.fractions/from-decimal	fn	([d])	57
+conao3.battery.fractions/from-float	fn	([f])	50
+conao3.battery.fractions/from-number	fn	([n])	84
+conao3.battery.fractions/from-string	fn	([s])	62
+conao3.battery.fractions/is-integer?	fn	([f])	92
+conao3.battery.fractions/limit-denominator	fn	([f] [f max-denominator])	102
+conao3.battery.functools/->CmpKey	fn	([val cmp-fn])	3
+conao3.battery.functools/cached-property	fn	([f])	54
+conao3.battery.functools/cmp-to-key	fn	([cmp-fn])	20
+conao3.battery.functools/lru-cache	fn	([f] [maxsize f])	25
+conao3.battery.functools/partial	fn	([f & args])	8
+conao3.battery.functools/reduce	fn	([f coll] [f coll init])	11
+conao3.battery.functools/singledispatch	fn	([f])	64
+conao3.battery.functools/total-ordering	fn	([cls])	73
+conao3.battery.gettext/ENOENT	var	nil	10
+conao3.battery.gettext/GNUTranslations	fn	([fp])	240
+conao3.battery.gettext/NullTranslations	fn	([])	249
+conao3.battery.gettext/_current-domain	var	nil	8
+conao3.battery.gettext/_expand-lang	fn	([locale])	409
+conao3.battery.gettext/_installed-translation	var	nil	9
+conao3.battery.gettext/_localedirs	var	nil	6
+conao3.battery.gettext/_translations	var	nil	7
+conao3.battery.gettext/add-fallback	fn	([translation fallback])	306
+conao3.battery.gettext/bindtextdomain	fn	([domain localedir])	229
+conao3.battery.gettext/c2py	fn	([expression])	401
+conao3.battery.gettext/dgettext	fn	([domain message])	348
+conao3.battery.gettext/dngettext	fn	([domain singular plural n])	354
+conao3.battery.gettext/dnpgettext	fn	([domain context singular plural n])	360
+conao3.battery.gettext/dpgettext	fn	([domain context message])	342
+conao3.battery.gettext/find	fn	([domain & {:keys [localedir languages all]}])	426
+conao3.battery.gettext/gettext	fn	([message])	330
+conao3.battery.gettext/install	fn	([] [domain] [domain localedir] [domain localedir & _])	219
+conao3.battery.gettext/ngettext	fn	([singular plural n])	334
+conao3.battery.gettext/pgettext	fn	([context message])	338
+conao3.battery.gettext/reset-gettext	fn	([])	16
+conao3.battery.gettext/textdomain	fn	([] [domain])	234
+conao3.battery.gettext/translation	fn	([domain localedir & {:keys [class_ class fallback]}])	282
+conao3.battery.gettext/translation-gettext	fn	([translation message])	310
+conao3.battery.gettext/translation-info	fn	([translation])	326
+conao3.battery.gettext/translation-ngettext	fn	([translation singular plural n])	314
+conao3.battery.gettext/translation-npgettext	fn	([translation context singular plural n])	322
+conao3.battery.gettext/translation-pgettext	fn	([translation context message])	318
+conao3.battery.glob/escape	fn	([value])	8
+conao3.battery.glob/glob	fn	([pattern] [pattern opts])	95
+conao3.battery.glob/iglob	fn	([pattern] [pattern {:keys [recursive include-hidden root-dir]}])	76
+conao3.battery.glob/translate	fn	([pattern & {:keys [recursive include-hidden seps]}])	49
+conao3.battery.graphlib/active?	fn	([sorter])	85
+conao3.battery.graphlib/add!	fn	([sorter node & predecessors])	58
+conao3.battery.graphlib/done!	fn	([sorter & nodes])	101
+conao3.battery.graphlib/get-ready	fn	([sorter])	92
+conao3.battery.graphlib/prepare!	fn	([sorter])	68
+conao3.battery.graphlib/static-order	fn	([sorter])	128
+conao3.battery.graphlib/topological-sorter	fn	([] [graph])	53
+conao3.battery.gzip/compress	fn	([data] [data compresslevel])	37
+conao3.battery.gzip/decompress	fn	([data])	42
+conao3.battery.hashlib/algorithms-available	var	nil	10
+conao3.battery.hashlib/algorithms-guaranteed	var	nil	5
+conao3.battery.hashlib/copy	fn	([h])	78
+conao3.battery.hashlib/digest	fn	([h])	69
+conao3.battery.hashlib/hexdigest	fn	([h])	73
+conao3.battery.hashlib/md5	fn	([] [data])	82
+conao3.battery.hashlib/new	var	nil	60
+conao3.battery.hashlib/sha1	fn	([] [data])	86
+conao3.battery.hashlib/sha224	fn	([] [data])	90
+conao3.battery.hashlib/sha256	fn	([] [data])	94
+conao3.battery.hashlib/sha3-224	fn	([] [data])	106
+conao3.battery.hashlib/sha3-256	fn	([] [data])	110
+conao3.battery.hashlib/sha3-384	fn	([] [data])	114
+conao3.battery.hashlib/sha3-512	fn	([] [data])	118
+conao3.battery.hashlib/sha384	fn	([] [data])	98
+conao3.battery.hashlib/sha512	fn	([] [data])	102
+conao3.battery.hashlib/update!	fn	([h data])	62
+conao3.battery.heapq/heap-merge	fn	([& args])	185
+conao3.battery.heapq/heapify!	fn	([heap-atom])	80
+conao3.battery.heapq/heapify-max!	fn	([heap-atom])	129
+conao3.battery.heapq/heappop!	fn	([heap-atom])	66
+conao3.battery.heapq/heappop-max!	fn	([heap-atom])	115
+conao3.battery.heapq/heappush!	fn	([heap-atom item])	60
+conao3.battery.heapq/heappush-max!	fn	([heap-atom item])	109
+conao3.battery.heapq/heappushpop!	fn	([heap-atom item])	99
+conao3.battery.heapq/heappushpop-max!	fn	([heap-atom item])	148
+conao3.battery.heapq/heapreplace!	fn	([heap-atom item])	89
+conao3.battery.heapq/heapreplace-max!	fn	([heap-atom item])	138
+conao3.battery.heapq/nlargest	fn	([n data & {:keys [key]}])	170
+conao3.battery.heapq/nsmallest	fn	([n data & {:keys [key]}])	164
+conao3.battery.hmac/compare-digest	fn	([a b])	80
+conao3.battery.hmac/copy	fn	([h])	76
+conao3.battery.hmac/digest	fn	([h])	67
+conao3.battery.hmac/hexdigest	fn	([h])	71
+conao3.battery.hmac/new	var	nil	58
+conao3.battery.hmac/update!	fn	([h msg])	60
+conao3.battery.inspect/currentframe	fn	([])	114
+conao3.battery.inspect/getdoc	fn	([obj])	45
+conao3.battery.inspect/getfile	fn	([obj])	59
+conao3.battery.inspect/getfullargspec	fn	([f])	81
+conao3.battery.inspect/getmembers	fn	([obj] [obj pred])	33
+conao3.battery.inspect/getmodule	fn	([obj])	65
+conao3.battery.inspect/getsource	fn	([_obj])	54
+conao3.battery.inspect/isbuiltin?	fn	([obj])	12
+conao3.battery.inspect/isclass?	fn	([obj])	23
+conao3.battery.inspect/iscoroutinefunction?	fn	([_obj])	94
+conao3.battery.inspect/isframe?	fn	([obj])	119
+conao3.battery.inspect/isfunction?	fn	([obj])	7
+conao3.battery.inspect/isgeneratorfunction?	fn	([_obj])	99
+conao3.battery.inspect/ismethod?	fn	([obj])	18
+conao3.battery.inspect/ismodule?	fn	([obj])	28
+conao3.battery.inspect/signature	fn	([f])	71
+conao3.battery.inspect/stack	fn	([])	104
+conao3.battery.io/->BytesIO	fn	([state])	36
+conao3.battery.io/->StringIO	fn	([state])	105
+conao3.battery.io/IBuffer	var	nil	27
+conao3.battery.io/buf-close	fn	([this])	nil
+conao3.battery.io/buf-getvalue	fn	([this])	nil
+conao3.battery.io/buf-read	fn	([this n])	nil
+conao3.battery.io/buf-seek	fn	([this pos whence])	nil
+conao3.battery.io/buf-tell	fn	([this])	nil
+conao3.battery.io/buf-truncate	fn	([this size])	nil
+conao3.battery.io/buf-write	fn	([this data])	nil
+conao3.battery.io/bytes-io	fn	([] [initial])	163
+conao3.battery.io/close	fn	([buf])	188
+conao3.battery.io/getvalue	fn	([buf])	195
+conao3.battery.io/read	fn	([buf] [buf n])	174
+conao3.battery.io/readline	fn	([io-buf])	198
+conao3.battery.io/seek	fn	([buf offset] [buf offset whence])	181
+conao3.battery.io/string-io	fn	([] [initial])	167
+conao3.battery.io/tell	fn	([buf])	185
+conao3.battery.io/truncate	fn	([buf] [buf size])	191
+conao3.battery.io/write	fn	([buf data])	178
+conao3.battery.itertools/accumulate	fn	([coll] [coll func] [coll func initial])	4
+conao3.battery.itertools/batched	fn	([coll n & {:keys [strict]}])	13
+conao3.battery.itertools/chain	fn	([& colls])	47
+conao3.battery.itertools/chain-from-iterable	fn	([colls])	34
+conao3.battery.itertools/combinations	fn	([coll r])	54
+conao3.battery.itertools/combinations-with-replacement	fn	([coll r])	66
+conao3.battery.itertools/combinatorics	fn	([coll r])	89
+conao3.battery.itertools/compress	fn	([data selectors])	92
+conao3.battery.itertools/count	fn	([] [start] [start step])	97
+conao3.battery.itertools/cycle	fn	([coll])	105
+conao3.battery.itertools/dropwhile	fn	([pred coll])	197
+conao3.battery.itertools/filter	fn	([pred coll])	115
+conao3.battery.itertools/filterfalse	fn	([pred coll])	118
+conao3.battery.itertools/groupby	fn	([coll] [coll keyfn])	108
+conao3.battery.itertools/islice	fn	([coll stop] [coll start stop] [coll start stop step])	175
+conao3.battery.itertools/map	fn	([func & colls])	169
+conao3.battery.itertools/pairwise	fn	([coll])	152
+conao3.battery.itertools/permutations	fn	([coll r])	77
+conao3.battery.itertools/product	fn	([& colls])	155
+conao3.battery.itertools/repeat	fn	([elem] [elem n])	162
+conao3.battery.itertools/sliding-window	fn	([coll n])	145
+conao3.battery.itertools/starmap	fn	([func coll])	172
+conao3.battery.itertools/takewhile	fn	([pred coll])	194
+conao3.battery.itertools/tee	fn	([coll] [coll n])	200
+conao3.battery.itertools/zip	fn	([& colls])	121
+conao3.battery.itertools/zip-longest	fn	([& args])	126
+conao3.battery.json/dump	fn	([obj f & opts])	112
+conao3.battery.json/dumps	fn	([obj & {:keys [indent sort-keys separators ensure-ascii], :or {ensure-ascii true}}])	95
+conao3.battery.json/load	fn	([f])	229
+conao3.battery.json/loads	fn	([s])	215
+conao3.battery.math/acos	fn	([x])	59
+conao3.battery.math/acosh	fn	([x])	78
+conao3.battery.math/asin	fn	([x])	58
+conao3.battery.math/asinh	fn	([x])	68
+conao3.battery.math/atan	fn	([x])	60
+conao3.battery.math/atan2	fn	([y x])	61
+conao3.battery.math/atanh	fn	([x])	85
+conao3.battery.math/ceil	fn	([x])	33
+conao3.battery.math/comb	fn	([n k])	131
+conao3.battery.math/copysign	fn	([x y])	169
+conao3.battery.math/cos	fn	([x])	56
+conao3.battery.math/cosh	fn	([x])	64
+conao3.battery.math/degrees	fn	([x])	90
+conao3.battery.math/dist	fn	([p q])	229
+conao3.battery.math/e	var	nil	4
+conao3.battery.math/exp	fn	([x])	45
+conao3.battery.math/expm1	fn	([x])	53
+conao3.battery.math/fabs	fn	([x])	43
+conao3.battery.math/factorial	fn	([n])	113
+conao3.battery.math/floor	fn	([x])	30
+conao3.battery.math/floor-div	fn	([x y])	220
+conao3.battery.math/frexp	fn	([x])	172
+conao3.battery.math/fsum	fn	([iterable])	152
+conao3.battery.math/gcd	fn	([& integers])	116
+conao3.battery.math/hypot	fn	([& coordinates])	93
+conao3.battery.math/inf	var	nil	6
+conao3.battery.math/isclose	fn	([a b] [a b rel-tol] [a b rel-tol abs-tol])	99
+conao3.battery.math/isfinite	fn	([x])	98
+conao3.battery.math/isinf	fn	([x])	97
+conao3.battery.math/isnan	fn	([x])	96
+conao3.battery.math/lcm	fn	([& integers])	123
+conao3.battery.math/ldexp	fn	([x i])	185
+conao3.battery.math/log	fn	([x] [x base])	47
+conao3.battery.math/log10	fn	([x])	51
+conao3.battery.math/log1p	fn	([x])	52
+conao3.battery.math/log2	fn	([x])	195
+conao3.battery.math/modf	fn	([x])	205
+conao3.battery.math/nan	var	nil	7
+conao3.battery.math/nextafter	fn	([x y])	223
+conao3.battery.math/perm	fn	([n] [n k])	140
+conao3.battery.math/pi	var	nil	3
+conao3.battery.math/pow	fn	([x y])	44
+conao3.battery.math/prod	fn	([iterable])	149
+conao3.battery.math/radians	fn	([x])	91
+conao3.battery.math/remainder	fn	([x y])	217
+conao3.battery.math/sin	fn	([x])	55
+conao3.battery.math/sinh	fn	([x])	63
+conao3.battery.math/sqrt	fn	([x])	29
+conao3.battery.math/tan	fn	([x])	57
+conao3.battery.math/tanh	fn	([x])	65
+conao3.battery.math/tau	var	nil	5
+conao3.battery.math/trunc	fn	([x])	36
+conao3.battery.math/ulp	fn	([x])	226
+conao3.battery.operator/abs	fn	([a])	14
+conao3.battery.operator/add	fn	([a b])	5
+conao3.battery.operator/and_	fn	([a b])	20
+conao3.battery.operator/attrgetter	fn	([& attrs])	103
+conao3.battery.operator/call	fn	([f & args])	130
+conao3.battery.operator/concat	fn	([a b])	79
+conao3.battery.operator/contains	fn	([a b])	36
+conao3.battery.operator/countOf	fn	([a b])	125
+conao3.battery.operator/delitem	fn	([a b])	65
+conao3.battery.operator/eq	fn	([a b])	26
+conao3.battery.operator/floordiv	fn	([a b])	9
+conao3.battery.operator/ge	fn	([a b])	28
+conao3.battery.operator/getitem	fn	([a b])	44
+conao3.battery.operator/gt	fn	([a b])	29
+conao3.battery.operator/iadd	fn	([a b])	132
+conao3.battery.operator/iand	fn	([a b])	141
+conao3.battery.operator/iconcat	fn	([a b])	144
+conao3.battery.operator/ifloordiv	fn	([a b])	136
+conao3.battery.operator/ilshift	fn	([a b])	139
+conao3.battery.operator/imod	fn	([a b])	137
+conao3.battery.operator/imul	fn	([a b])	134
+conao3.battery.operator/index	fn	([a])	115
+conao3.battery.operator/indexOf	fn	([a b])	119
+conao3.battery.operator/inv	fn	([a])	15
+conao3.battery.operator/invert	fn	([a])	16
+conao3.battery.operator/ior	fn	([a b])	142
+conao3.battery.operator/ipow	fn	([a b])	138
+conao3.battery.operator/irshift	fn	([a b])	140
+conao3.battery.operator/is-none	fn	([a])	128
+conao3.battery.operator/is-not	fn	([a b])	34
+conao3.battery.operator/is-not-none	fn	([a])	129
+conao3.battery.operator/is_	fn	([a b])	33
+conao3.battery.operator/isub	fn	([a b])	133
+conao3.battery.operator/itemgetter	fn	([& items])	87
+conao3.battery.operator/itruediv	fn	([a b])	135
+conao3.battery.operator/ixor	fn	([a b])	143
+conao3.battery.operator/le	fn	([a b])	25
+conao3.battery.operator/length-hint	fn	([a])	71
+conao3.battery.operator/lshift	fn	([a b])	18
+conao3.battery.operator/lt	fn	([a b])	24
+conao3.battery.operator/methodcaller	fn	([name & args])	109
+conao3.battery.operator/mod	fn	([a b])	10
+conao3.battery.operator/mul	fn	([a b])	7
+conao3.battery.operator/ne	fn	([a b])	27
+conao3.battery.operator/neg	fn	([a])	12
+conao3.battery.operator/not_	fn	([a])	31
+conao3.battery.operator/or_	fn	([a b])	21
+conao3.battery.operator/pos	fn	([a])	13
+conao3.battery.operator/pow	fn	([a b])	11
+conao3.battery.operator/rshift	fn	([a b])	19
+conao3.battery.operator/setitem	fn	([a b c])	59
+conao3.battery.operator/sub	fn	([a b])	6
+conao3.battery.operator/truediv	fn	([a b])	8
+conao3.battery.operator/truth	fn	([a])	32
+conao3.battery.operator/xor	fn	([a b])	22
+conao3.battery.optparse/add-option	fn	([parser & args])	519
+conao3.battery.optparse/add-option-group	fn	([parser & args])	652
+conao3.battery.optparse/disable-interspersed-args	fn	([parser])	578
+conao3.battery.optparse/enable-interspersed-args	fn	([parser])	581
+conao3.battery.optparse/format-help	fn	([parser])	1032
+conao3.battery.optparse/get-default-values	fn	([parser])	618
+conao3.battery.optparse/get-option	fn	([parser opt-str])	534
+conao3.battery.optparse/get-option-group	fn	([parser opt-str])	720
+conao3.battery.optparse/get-usage	fn	([parser])	603
+conao3.battery.optparse/get-version	fn	([parser])	610
+conao3.battery.optparse/has-option	fn	([parser opt-str])	538
+conao3.battery.optparse/make-option	fn	([& args])	164
+conao3.battery.optparse/make-option-group	fn	([parser title & args])	670
+conao3.battery.optparse/make-parser	fn	([& args])	335
+conao3.battery.optparse/option-group-add-option	fn	([group & args])	681
+conao3.battery.optparse/parse-args	fn	([parser args])	909
+conao3.battery.optparse/remove-option	fn	([parser opt-str])	541
+conao3.battery.optparse/set-conflict-handler	fn	([parser handler])	566
+conao3.battery.optparse/set-default	fn	([parser key value])	572
+conao3.battery.optparse/set-defaults	fn	([parser & kvs])	575
+conao3.battery.optparse/set-description	fn	([parser desc])	587
+conao3.battery.optparse/set-process-default-values	fn	([parser v])	590
+conao3.battery.optparse/set-usage	fn	([parser usage])	584
+conao3.battery.optparse/test-dispatch	fn	([test-id])	1154
+conao3.battery.os-path/abspath	fn	([path])	61
+conao3.battery.os-path/altsep	var	nil	11
+conao3.battery.os-path/basename	fn	([path])	50
+conao3.battery.os-path/commonpath	fn	([paths])	133
+conao3.battery.os-path/commonprefix	fn	([paths])	104
+conao3.battery.os-path/curdir	var	nil	8
+conao3.battery.os-path/defpath	var	nil	12
+conao3.battery.os-path/dirname	fn	([path])	53
+conao3.battery.os-path/exists	fn	([path])	74
+conao3.battery.os-path/expanduser	fn	([path])	64
+conao3.battery.os-path/expandvars	fn	([path])	70
+conao3.battery.os-path/extsep	var	nil	10
+conao3.battery.os-path/getatime	fn	([path])	95
+conao3.battery.os-path/getctime	fn	([path])	101
+conao3.battery.os-path/getmtime	fn	([path])	98
+conao3.battery.os-path/getsize	fn	([path])	92
+conao3.battery.os-path/isabs	fn	([path])	86
+conao3.battery.os-path/isdir	fn	([path])	83
+conao3.battery.os-path/isfile	fn	([path])	80
+conao3.battery.os-path/islink	fn	([path])	89
+conao3.battery.os-path/ismount	fn	([path])	165
+conao3.battery.os-path/join	fn	([first & more])	17
+conao3.battery.os-path/lexists	fn	([path])	77
+conao3.battery.os-path/normpath	fn	([path])	56
+conao3.battery.os-path/pardir	var	nil	9
+conao3.battery.os-path/pathsep	var	nil	7
+conao3.battery.os-path/realpath	fn	([path])	154
+conao3.battery.os-path/relpath	fn	([path] [path start])	157
+conao3.battery.os-path/sep	var	nil	6
+conao3.battery.os-path/split	fn	([path])	28
+conao3.battery.os-path/splitext	fn	([path])	40
+conao3.battery.os-path/splitroot	fn	([path])	169
+conao3.battery.pathlib/divpath	fn	([path segment])	24
+conao3.battery.pathlib/is-absolute?	fn	([path])	69
+conao3.battery.pathlib/is-pypi	var	nil	4
+conao3.battery.pathlib/joinpath	fn	([path & segments])	16
+conao3.battery.pathlib/lexical-posix-path	fn	([path])	7
+conao3.battery.pathlib/name	fn	([path])	27
+conao3.battery.pathlib/parent	fn	([path])	34
+conao3.battery.pathlib/parts	fn	([path])	63
+conao3.battery.pathlib/posix-path	fn	([path])	13
+conao3.battery.pathlib/pure-posix-path	fn	([path])	10
+conao3.battery.pathlib/stem	fn	([path])	42
+conao3.battery.pathlib/suffix	fn	([path])	49
+conao3.battery.pathlib/suffixes	fn	([path])	56
+conao3.battery.pathlib/windows?	var	nil	5
+conao3.battery.pathlib/with-name	fn	([path new-name])	72
+conao3.battery.pathlib/with-suffix	fn	([path new-suffix])	78
+conao3.battery.platform/architecture	fn	([])	66
+conao3.battery.platform/java-ver	fn	([])	51
+conao3.battery.platform/machine	fn	([])	22
+conao3.battery.platform/node	fn	([])	32
+conao3.battery.platform/platform	fn	([] [_aliased])	75
+conao3.battery.platform/processor	fn	([])	27
+conao3.battery.platform/python-version	fn	([])	39
+conao3.battery.platform/python-version-tuple	fn	([])	44
+conao3.battery.platform/release	fn	([])	17
+conao3.battery.platform/system	fn	([])	7
+conao3.battery.platform/uname	fn	([])	56
+conao3.battery.pprint/isreadable	fn	([obj])	21
+conao3.battery.pprint/isrecursive	fn	([_obj])	18
+conao3.battery.pprint/pformat	fn	([obj])	24
+conao3.battery.pprint/pprint	fn	([obj] [obj stream])	43
+conao3.battery.pprint/saferepr	fn	([obj])	39
+conao3.battery.queue/->LifoQueue	fn	([_q maxsize])	17
+conao3.battery.queue/->PriorityQueue_	fn	([_q maxsize])	18
+conao3.battery.queue/->Queue	fn	([_q maxsize])	16
+conao3.battery.queue/Empty	var	nil	8
+conao3.battery.queue/Full	var	nil	7
+conao3.battery.queue/lifo-empty?	fn	([q])	101
+conao3.battery.queue/lifo-get	fn	([q] [q block] [q block timeout])	86
+conao3.battery.queue/lifo-put	fn	([q item] [q item block] [q item block timeout])	76
+conao3.battery.queue/lifo-qsize	fn	([q])	98
+conao3.battery.queue/make-lifo-queue	fn	([] [maxsize])	71
+conao3.battery.queue/make-priority-queue	fn	([] [maxsize])	104
+conao3.battery.queue/make-queue	fn	([] [maxsize])	20
+conao3.battery.queue/map->LifoQueue	fn	([m__7997__auto__])	17
+conao3.battery.queue/map->PriorityQueue_	fn	([m__7997__auto__])	18
+conao3.battery.queue/map->Queue	fn	([m__7997__auto__])	16
+conao3.battery.queue/priority-empty?	fn	([q])	131
+conao3.battery.queue/priority-full?	fn	([q])	134
+conao3.battery.queue/priority-get	fn	([q] [q block] [q block timeout])	114
+conao3.battery.queue/priority-put	fn	([q item] [q item block] [q item block timeout])	109
+conao3.battery.queue/priority-qsize	fn	([q])	128
+conao3.battery.queue/queue-empty?	fn	([q])	60
+conao3.battery.queue/queue-full?	fn	([q])	63
+conao3.battery.queue/queue-get	fn	([q] [q block] [q block timeout])	39
+conao3.battery.queue/queue-get-nowait	fn	([q])	51
+conao3.battery.queue/queue-join	fn	([q])	69
+conao3.battery.queue/queue-put	fn	([q item] [q item block] [q item block timeout])	27
+conao3.battery.queue/queue-put-nowait	fn	([q item])	54
+conao3.battery.queue/queue-qsize	fn	([q])	57
+conao3.battery.queue/queue-task-done	fn	([q])	68
+conao3.battery.queue/simple-queue	fn	([])	139
+conao3.battery.random/choice	fn	([coll])	94
+conao3.battery.random/choice-with	fn	([rng coll])	73
+conao3.battery.random/gauss	fn	([mu sigma])	47
+conao3.battery.random/getrandbits	fn	([k])	17
+conao3.battery.random/getstate	fn	([])	59
+conao3.battery.random/make-random	fn	([] [seed])	63
+conao3.battery.random/randint	fn	([a b])	41
+conao3.battery.random/randint-with	fn	([rng a b])	70
+conao3.battery.random/random	fn	([])	15
+conao3.battery.random/random-with	fn	([rng])	67
+conao3.battery.random/randrange	fn	([stop] [start stop] [start stop step])	29
+conao3.battery.random/sample	fn	([population k])	98
+conao3.battery.random/sample-with	fn	([rng population k])	85
+conao3.battery.random/seed	fn	([] [s])	11
+conao3.battery.random/setstate	fn	([state])	61
+conao3.battery.random/shuffle	fn	([lst])	96
+conao3.battery.random/shuffle-with	fn	([rng lst])	80
+conao3.battery.random/triangular	fn	([low high] [low high mode])	50
+conao3.battery.random/uniform	fn	([a b])	44
+conao3.battery.re/->CompiledPattern	fn	([_pat])	181
+conao3.battery.re/->Match	fn	([_whole _groups _named _start _end _s])	29
+conao3.battery.re/ASCII	var	nil	9
+conao3.battery.re/DOTALL	var	nil	7
+conao3.battery.re/I	var	nil	11
+conao3.battery.re/IGNORECASE	var	nil	5
+conao3.battery.re/M	var	nil	12
+conao3.battery.re/MULTILINE	var	nil	6
+conao3.battery.re/S	var	nil	13
+conao3.battery.re/UNICODE	var	nil	10
+conao3.battery.re/VERBOSE	var	nil	8
+conao3.battery.re/X	var	nil	14
+conao3.battery.re/compile	fn	([pattern] [pattern flags])	183
+conao3.battery.re/compiled-findall	fn	([cp s])	197
+conao3.battery.re/compiled-finditer	fn	([cp s])	200
+conao3.battery.re/compiled-fullmatch	fn	([cp s])	191
+conao3.battery.re/compiled-match	fn	([cp s])	188
+conao3.battery.re/compiled-search	fn	([cp s])	194
+conao3.battery.re/compiled-split	fn	([cp s] [cp s maxsplit])	211
+conao3.battery.re/compiled-sub	fn	([cp repl s] [cp repl s max-count])	203
+conao3.battery.re/compiled-subn	fn	([cp repl s] [cp repl s max-count])	207
+conao3.battery.re/end	fn	([mo] [mo n])	64
+conao3.battery.re/escape	fn	([s])	178
+conao3.battery.re/findall	fn	([pattern s] [pattern s flags])	101
+conao3.battery.re/finditer	fn	([pattern s] [pattern s flags])	116
+conao3.battery.re/fullmatch	fn	([pattern s] [pattern s flags])	85
+conao3.battery.re/group	fn	([mo] [mo n])	42
+conao3.battery.re/groupdict	fn	([mo] [mo default])	52
+conao3.battery.re/groups	fn	([mo])	49
+conao3.battery.re/map->CompiledPattern	fn	([m__7997__auto__])	181
+conao3.battery.re/map->Match	fn	([m__7997__auto__])	29
+conao3.battery.re/match	fn	([pattern s] [pattern s flags])	77
+conao3.battery.re/pattern	fn	([cp])	215
+conao3.battery.re/re-flags	fn	([cp])	218
+conao3.battery.re/search	fn	([pattern s] [pattern s flags])	93
+conao3.battery.re/span	fn	([mo] [mo n])	71
+conao3.battery.re/split	fn	([pattern s] [pattern s maxsplit] [pattern s maxsplit flags])	158
+conao3.battery.re/start	fn	([mo] [mo n])	57
+conao3.battery.re/string	fn	([mo])	75
+conao3.battery.re/sub	fn	([pattern repl s] [pattern repl s max-count] [pattern repl s max-count flags])	126
+conao3.battery.re/subn	fn	([pattern repl s] [pattern repl s max-count] [pattern repl s max-count flags])	141
+conao3.battery.sched/cancel!	fn	([s event])	47
+conao3.battery.sched/enter!	fn	([s delay priority action] [s delay priority action args] [s delay priority action args kwargs])	38
+conao3.battery.sched/enterabs!	fn	([s time priority action] [s time priority action args] [s time priority action args kwargs])	21
+conao3.battery.sched/run!	fn	([s] [s blocking])	59
+conao3.battery.sched/sched-empty?	fn	([s])	51
+conao3.battery.sched/sched-queue	fn	([s])	55
+conao3.battery.sched/scheduler	fn	([] [timefunc delayfunc])	3
+conao3.battery.shlex/join	fn	([tokens])	162
+conao3.battery.shlex/make-shlex	fn	([s] [s opts])	165
+conao3.battery.shlex/quote	fn	([s])	153
+conao3.battery.shlex/split	fn	([s] [s {:keys [comments posix], :or {comments false, posix true}}])	144
+conao3.battery.shlex/tokenize	fn	([{:keys [source opts], :as shlex-obj}])	170
+conao3.battery.shutil/copy	fn	([src dst])	35
+conao3.battery.shutil/copy2	fn	([src dst])	45
+conao3.battery.shutil/copyfile	fn	([src dst])	49
+conao3.battery.shutil/copyfileobj	fn	([src dst] [src dst _length])	181
+conao3.battery.shutil/copytree	fn	([src dst] [src dst _opts])	27
+conao3.battery.shutil/disk-usage	fn	([path])	200
+conao3.battery.shutil/get-terminal-size	fn	([] [[fallback-cols fallback-lines]])	188
+conao3.battery.shutil/make-archive	fn	([base-name format] [base-name format root-dir] [base-name format root-dir base-dir])	90
+conao3.battery.shutil/make-tarfile	fn	([base-name base-dir] [base-name base-dir compress])	85
+conao3.battery.shutil/move	fn	([src dst])	171
+conao3.battery.shutil/register-archive-format	fn	([name function] [name function _extra])	115
+conao3.battery.shutil/rmtree	fn	([path] [path _ignore-errors])	9
+conao3.battery.shutil/unpack-archive	fn	([filename] [filename extract-dir] [filename extract-dir format])	121
+conao3.battery.shutil/which	fn	([name] [name mode path])	159
+conao3.battery.signal/SIGABRT	var	nil	12
+conao3.battery.signal/SIGBREAK	var	nil	16
+conao3.battery.signal/SIGFPE	var	nil	13
+conao3.battery.signal/SIGHUP	var	nil	17
+conao3.battery.signal/SIGILL	var	nil	14
+conao3.battery.signal/SIGINT	var	nil	11
+conao3.battery.signal/SIGSEGV	var	nil	15
+conao3.battery.signal/SIGTERM	var	nil	10
+conao3.battery.signal/SIG_DFL	var	nil	7
+conao3.battery.signal/SIG_IGN	var	nil	8
+conao3.battery.signal/getsignal	fn	([signum])	50
+conao3.battery.signal/raise-signal	fn	([signum])	55
+conao3.battery.signal/set-wakeup-fd	fn	([_fd])	84
+conao3.battery.signal/signal	fn	([signum handler])	33
+conao3.battery.signal/strsignal	fn	([signum])	70
+conao3.battery.signal/valid-signals	fn	([])	65
+conao3.battery.statistics/correlation	fn	([x y] [x y _method])	161
+conao3.battery.statistics/covariance	fn	([x y])	152
+conao3.battery.statistics/fmean	fn	([data] [data weights])	11
+conao3.battery.statistics/geometric-mean	fn	([data])	22
+conao3.battery.statistics/harmonic-mean	fn	([data] [data weights])	29
+conao3.battery.statistics/linear-regression	fn	([x y] [x y _proportional])	171
+conao3.battery.statistics/mean	fn	([data])	7
+conao3.battery.statistics/median	fn	([data])	47
+conao3.battery.statistics/median-grouped	fn	([data] [data interval])	72
+conao3.battery.statistics/median-high	fn	([data])	65
+conao3.battery.statistics/median-low	fn	([data])	56
+conao3.battery.statistics/mode	fn	([data])	91
+conao3.battery.statistics/multimode	fn	([data])	95
+conao3.battery.statistics/pstdev	fn	([data] [data mu])	115
+conao3.battery.statistics/pvariance	fn	([data] [data mu])	98
+conao3.battery.statistics/quantiles	fn	([data] [data opts])	123
+conao3.battery.statistics/stdev	fn	([data] [data xbar])	119
+conao3.battery.statistics/variance	fn	([data] [data xbar])	105
+conao3.battery.string/ascii-letters	var	nil	10
+conao3.battery.string/ascii-lowercase	var	nil	8
+conao3.battery.string/ascii-uppercase	var	nil	9
+conao3.battery.string/capwords	fn	([s] [s sep])	17
+conao3.battery.string/digits	var	nil	11
+conao3.battery.string/formatter-check-unused-args	fn	([] [fmt & args])	276
+conao3.battery.string/formatter-convert-field	fn	([] [value conversion])	241
+conao3.battery.string/formatter-format	fn	([] [fmt & args])	195
+conao3.battery.string/formatter-format-field	fn	([] [value] [value format-spec])	233
+conao3.battery.string/formatter-format-keyword	fn	([] [fmt & kwargs])	203
+conao3.battery.string/formatter-get-value	fn	([] [key args kwargs])	212
+conao3.battery.string/formatter-parse	fn	([] [fmt])	250
+conao3.battery.string/formatter-vformat-recursion-limit	fn	([fmt args kwargs recursion-limit])	287
+conao3.battery.string/hexdigits	var	nil	12
+conao3.battery.string/octdigits	var	nil	13
+conao3.battery.string/printable	var	nil	15
+conao3.battery.string/punctuation	var	nil	14
+conao3.battery.string/template-get-identifiers	fn	([tmpl])	306
+conao3.battery.string/template-is-valid	fn	([tmpl])	296
+conao3.battery.string/template-safe-substitute	fn	([] [_tmpl] [tmpl mapping & kwargs])	86
+conao3.battery.string/template-substitute	fn	([] [_tmpl] [tmpl mapping & kwargs])	75
+conao3.battery.string/whitespace	var	nil	7
+conao3.battery.struct/calcsize	fn	([fmt])	50
+conao3.battery.struct/pack	fn	([fmt & values])	135
+conao3.battery.struct/pack-into	fn	([fmt buffer offset & values])	149
+conao3.battery.struct/unpack	fn	([fmt data])	80
+conao3.battery.sys/argv	var	nil	7
+conao3.battery.sys/byteorder	var	nil	30
+conao3.battery.sys/exc-info	fn	([])	83
+conao3.battery.sys/exit	fn	([] [n])	32
+conao3.battery.sys/getdefaultencoding	fn	([])	37
+conao3.battery.sys/getfilesystemencoding	fn	([])	42
+conao3.battery.sys/getrecursionlimit	fn	([])	47
+conao3.battery.sys/getrefcount	fn	([_obj])	74
+conao3.battery.sys/getsizeof	fn	([obj] [obj default])	57
+conao3.battery.sys/intern	fn	([s])	69
+conao3.battery.sys/maxsize	var	nil	28
+conao3.battery.sys/maxunicode	var	nil	29
+conao3.battery.sys/modules	fn	([])	96
+conao3.battery.sys/path	fn	([])	88
+conao3.battery.sys/platform	var	nil	20
+conao3.battery.sys/setrecursionlimit	fn	([_n])	52
+conao3.battery.sys/stderr	var	nil	81
+conao3.battery.sys/stdin	var	nil	79
+conao3.battery.sys/stdout	var	nil	80
+conao3.battery.sys/version	var	nil	9
+conao3.battery.sys/version-info	var	nil	11
+conao3.battery.tempfile/NamedTemporaryFile	fn	([] [{:keys [suffix prefix dir delete], :or {delete true}}] [suffix prefix dir delete])	77
+conao3.battery.tempfile/SpooledTemporaryFile	fn	([] [{:keys [max-size suffix prefix dir], :or {max-size 0}}] [max-size suffix prefix dir])	93
+conao3.battery.tempfile/TMP_MAX	var	nil	8
+conao3.battery.tempfile/TemporaryDirectory	fn	([] [{:keys [suffix prefix dir]}] [suffix prefix dir])	135
+conao3.battery.tempfile/TemporaryFile	fn	([] [{:keys [suffix prefix dir]}] [suffix prefix dir])	86
+conao3.battery.tempfile/gettempdir	fn	([])	12
+conao3.battery.tempfile/gettempdirb	fn	([])	16
+conao3.battery.tempfile/gettempprefix	fn	([])	20
+conao3.battery.tempfile/gettempprefixb	fn	([])	24
+conao3.battery.tempfile/mkdtemp	fn	([] [{:keys [suffix prefix dir]}] [suffix prefix dir])	39
+conao3.battery.tempfile/mkstemp	fn	([] [{:keys [suffix prefix dir text]}] [suffix prefix dir _text])	28
+conao3.battery.tempfile/mktemp	fn	([] [{:keys [suffix prefix dir]}] [suffix prefix dir])	50
+conao3.battery.tempfile/tempdir	var	nil	10
+conao3.battery.tempfile/template	var	nil	9
+conao3.battery.textwrap/_split	fn	([wrapper text])	187
+conao3.battery.textwrap/dedent	fn	([text])	147
+conao3.battery.textwrap/fill	fn	([text & args])	140
+conao3.battery.textwrap/indent	fn	([text prefix & [predicate]])	173
+conao3.battery.textwrap/shorten	fn	([text width & opts])	180
+conao3.battery.textwrap/wrap	fn	([text width & opts])	129
+conao3.battery.threading/->Barrier	fn	([_latch _n _count _phase])	13
+conao3.battery.threading/->BoundedSemaphore	fn	([_sem _max _count])	11
+conao3.battery.threading/->Condition	fn	([_lock _waiters])	12
+conao3.battery.threading/->Event	fn	([_set])	9
+conao3.battery.threading/->Lock	fn	([_sem])	7
+conao3.battery.threading/->RLock	fn	([_lock])	8
+conao3.battery.threading/->Semaphore_	fn	([_sem])	10
+conao3.battery.threading/->Thread_	fn	([_thread _name _daemon _target _args])	89
+conao3.battery.threading/active-count	fn	([])	123
+conao3.battery.threading/current-thread	fn	([])	119
+conao3.battery.threading/enumerate	fn	([])	126
+conao3.battery.threading/event	fn	([])	50
+conao3.battery.threading/event-clear!	fn	([e])	59
+conao3.battery.threading/event-is-set?	fn	([e])	53
+conao3.battery.threading/event-set!	fn	([e])	56
+conao3.battery.threading/event-wait	fn	([e] [e timeout])	62
+conao3.battery.threading/lock	fn	([])	15
+conao3.battery.threading/lock-acquire	fn	([l] [l blocking] [l blocking timeout])	18
+conao3.battery.threading/lock-locked?	fn	([l])	31
+conao3.battery.threading/lock-release	fn	([l])	28
+conao3.battery.threading/main-thread	fn	([])	132
+conao3.battery.threading/make-thread	fn	([] [target] [target args] [target args name daemon])	91
+conao3.battery.threading/map->Barrier	fn	([m__7997__auto__])	13
+conao3.battery.threading/map->BoundedSemaphore	fn	([m__7997__auto__])	11
+conao3.battery.threading/map->Condition	fn	([m__7997__auto__])	12
+conao3.battery.threading/map->Event	fn	([m__7997__auto__])	9
+conao3.battery.threading/map->Lock	fn	([m__7997__auto__])	7
+conao3.battery.threading/map->RLock	fn	([m__7997__auto__])	8
+conao3.battery.threading/map->Semaphore_	fn	([m__7997__auto__])	10
+conao3.battery.threading/map->Thread_	fn	([m__7997__auto__])	89
+conao3.battery.threading/rlock	fn	([])	34
+conao3.battery.threading/rlock-acquire	fn	([l] [l blocking] [l blocking timeout])	37
+conao3.battery.threading/rlock-release	fn	([l])	47
+conao3.battery.threading/semaphore	fn	([] [value])	72
+conao3.battery.threading/semaphore-acquire	fn	([s] [s blocking] [s blocking timeout])	76
+conao3.battery.threading/semaphore-release	fn	([s])	86
+conao3.battery.threading/thread-daemon?	fn	([t])	117
+conao3.battery.threading/thread-is-alive?	fn	([t])	112
+conao3.battery.threading/thread-join!	fn	([t] [t timeout])	108
+conao3.battery.threading/thread-name	fn	([t])	115
+conao3.battery.threading/thread-start!	fn	([t])	105
+conao3.battery.time/->StructTime	fn	([tm_year tm_mon tm_mday tm_hour tm_min tm_sec tm_wday tm_yday tm_isdst])	7
+conao3.battery.time/CLOCK_MONOTONIC	var	nil	140
+conao3.battery.time/CLOCK_PROCESS_CPUTIME_ID	var	nil	141
+conao3.battery.time/CLOCK_REALTIME	var	nil	139
+conao3.battery.time/CLOCK_THREAD_CPUTIME_ID	var	nil	142
+conao3.battery.time/altzone	fn	([])	103
+conao3.battery.time/asctime	fn	([] [st])	120
+conao3.battery.time/ctime	fn	([] [secs])	135
+conao3.battery.time/daylight	fn	([])	107
+conao3.battery.time/gmtime	fn	([] [secs])	57
+conao3.battery.time/localtime	fn	([] [secs])	64
+conao3.battery.time/map->StructTime	fn	([m__7997__auto__])	7
+conao3.battery.time/mktime	fn	([st])	71
+conao3.battery.time/monotonic	fn	([])	44
+conao3.battery.time/perf-counter	fn	([])	47
+conao3.battery.time/process-time	fn	([])	50
+conao3.battery.time/sleep	fn	([secs])	54
+conao3.battery.time/strftime	fn	([fmt st])	78
+conao3.battery.time/strptime	fn	([s fmt])	87
+conao3.battery.time/time	fn	([])	41
+conao3.battery.time/time-ns	fn	([])	115
+conao3.battery.time/timezone	fn	([])	99
+conao3.battery.time/tzname	var	nil	110
+conao3.battery.traceback/clear-frames	fn	([_tb])	67
+conao3.battery.traceback/extract-stack	fn	([])	40
+conao3.battery.traceback/extract-tb	fn	([e])	30
+conao3.battery.traceback/format-exc	fn	([] [e])	7
+conao3.battery.traceback/format-exception	fn	([e])	50
+conao3.battery.traceback/format-list	fn	([entries])	60
+conao3.battery.traceback/format-tb	fn	([e])	23
+conao3.battery.traceback/print-exc	fn	([] [e])	17
+conao3.battery.traceback/print-exception	fn	([e])	55
+conao3.battery.traceback/walk-tb	fn	([e])	72
+conao3.battery.types/BooleanType	var	nil	14
+conao3.battery.types/BuiltinFunctionType	var	nil	8
+conao3.battery.types/BuiltinMethodType	var	nil	9
+conao3.battery.types/BytesType	var	nil	18
+conao3.battery.types/CoroutineType	var	nil	11
+conao3.battery.types/DictType	var	nil	21
+conao3.battery.types/FloatType	var	nil	16
+conao3.battery.types/FunctionType	var	nil	5
+conao3.battery.types/GeneratorType	var	nil	10
+conao3.battery.types/IntType	var	nil	15
+conao3.battery.types/LambdaType	var	nil	6
+conao3.battery.types/ListType	var	nil	19
+conao3.battery.types/MethodType	var	nil	7
+conao3.battery.types/ModuleType	var	nil	12
+conao3.battery.types/NoneType	var	nil	13
+conao3.battery.types/SetType	var	nil	22
+conao3.battery.types/StringType	var	nil	17
+conao3.battery.types/TupleType	var	nil	20
+conao3.battery.types/dynamic-class-attribute	fn	([getter])	52
+conao3.battery.types/mapped-attribute?	fn	([obj])	58
+conao3.battery.types/new-type	fn	([type-name fields])	24
+conao3.battery.types/simple-namespace	fn	([& kwargs])	33
+conao3.battery.types/simple-namespace-del	fn	([ns-atom key])	47
+conao3.battery.types/simple-namespace-get	fn	([ns-atom key])	38
+conao3.battery.types/simple-namespace-set	fn	([ns-atom key val])	42
+conao3.battery.types/union-type	fn	([& types])	64
+conao3.battery.types/union-type-check	fn	([union val])	74
+conao3.battery.types/union-type?	fn	([obj])	69
+conao3.battery.urllib-parse/->ParseResult	fn	([scheme netloc path params query fragment])	6
+conao3.battery.urllib-parse/->SplitResult	fn	([scheme netloc path query fragment])	7
+conao3.battery.urllib-parse/map->ParseResult	fn	([m__7997__auto__])	6
+conao3.battery.urllib-parse/map->SplitResult	fn	([m__7997__auto__])	7
+conao3.battery.urllib-parse/parse-qs	fn	([qs] [qs keep-blank-values])	106
+conao3.battery.urllib-parse/parse-qsl	fn	([qs])	96
+conao3.battery.urllib-parse/quote	fn	([s] [s safe])	72
+conao3.battery.urllib-parse/quote-plus	fn	([s])	76
+conao3.battery.urllib-parse/splithost	fn	([url])	138
+conao3.battery.urllib-parse/splittype	fn	([url])	132
+conao3.battery.urllib-parse/unquote	fn	([s])	79
+conao3.battery.urllib-parse/unquote-plus	fn	([s])	82
+conao3.battery.urllib-parse/urldefrag	fn	([url])	126
+conao3.battery.urllib-parse/urlencode	fn	([query] [query doseq-flag])	85
+conao3.battery.urllib-parse/urljoin	fn	([base url])	116
+conao3.battery.urllib-parse/urlparse	fn	([url])	31
+conao3.battery.urllib-parse/urlsplit	fn	([url])	43
+conao3.battery.urllib-parse/urlunparse	fn	([components])	55
+conao3.battery.uuid/MAX	var	nil	156
+conao3.battery.uuid/NAMESPACE_DNS	var	nil	158
+conao3.battery.uuid/NAMESPACE_OID	var	nil	160
+conao3.battery.uuid/NAMESPACE_URL	var	nil	159
+conao3.battery.uuid/NAMESPACE_X500	var	nil	161
+conao3.battery.uuid/NIL	var	nil	155
+conao3.battery.uuid/make-uuid	fn	([& {:keys [str hex bytes int fields]}])	123
+conao3.battery.uuid/uuid-bytes	fn	([u])	23
+conao3.battery.uuid/uuid-clock-seq-hi-variant	fn	([u])	73
+conao3.battery.uuid/uuid-clock-seq-low	fn	([u])	76
+conao3.battery.uuid/uuid-fields	fn	([u])	53
+conao3.battery.uuid/uuid-hex	fn	([u])	33
+conao3.battery.uuid/uuid-int	fn	([u])	12
+conao3.battery.uuid/uuid-node	fn	([u])	79
+conao3.battery.uuid/uuid-str	fn	([u])	38
+conao3.battery.uuid/uuid-time-hi-version	fn	([u])	70
+conao3.battery.uuid/uuid-time-low	fn	([u])	64
+conao3.battery.uuid/uuid-time-mid	fn	([u])	67
+conao3.battery.uuid/uuid-variant	fn	([u])	46
+conao3.battery.uuid/uuid-version	fn	([u])	43
+conao3.battery.uuid/uuid1	fn	([])	163
+conao3.battery.uuid/uuid3	fn	([namespace name-str])	170
+conao3.battery.uuid/uuid4	fn	([])	173
+conao3.battery.uuid/uuid5	fn	([namespace name-str])	178
+conao3.battery.weakref/->WeakValueDict	fn	([_m])	28
+conao3.battery.weakref/alive?	fn	([r])	18
+conao3.battery.weakref/deref-ref	fn	([r])	13
+conao3.battery.weakref/finalize	fn	([obj func])	52
+conao3.battery.weakref/finalize-alive?	fn	([fin])	66
+conao3.battery.weakref/finalize-call	fn	([fin])	59
+conao3.battery.weakref/make-weak-dict	fn	([])	23
+conao3.battery.weakref/make-weak-value-dict	fn	([])	30
+conao3.battery.weakref/map->WeakValueDict	fn	([m__7997__auto__])	28
+conao3.battery.weakref/ref	fn	([obj] [obj _callback])	8
+conao3.battery.weakref/weak-value-dict-contains?	fn	([d key])	47
+conao3.battery.weakref/weak-value-dict-get	fn	([d key] [d key default])	40
+conao3.battery.weakref/weak-value-dict-put	fn	([d key val])	35
+conao3.battery.zlib/Z_BEST_COMPRESSION	var	nil	7
+conao3.battery.zlib/Z_BEST_SPEED	var	nil	6
+conao3.battery.zlib/Z_DEFAULT_COMPRESSION	var	nil	8
+conao3.battery.zlib/Z_NO_COMPRESSION	var	nil	5
+conao3.battery.zlib/adler32	fn	([data] [data value])	10
+conao3.battery.zlib/compress	fn	([data] [data level])	63
+conao3.battery.zlib/compress-chunk	fn	([obj data])	104
+conao3.battery.zlib/compressobj	fn	([] [level])	96
+conao3.battery.zlib/crc32	fn	([data] [data value])	45
+conao3.battery.zlib/decompress	fn	([data] [data _wbits])	81
+conao3.battery.zlib/decompress-chunk	fn	([obj data])	132
+conao3.battery.zlib/decompressobj	fn	([])	129
+conao3.battery.zlib/flush-compressor	fn	([obj])	116
+conao3.battery.zlib/flush-decompressor	fn	([obj])	144
