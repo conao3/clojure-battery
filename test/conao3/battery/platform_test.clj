@@ -24,10 +24,6 @@
   (let [p (platform-m/processor)]
     (t/is (string? p))))
 
-(t/deftest test-node
-  (let [n (platform-m/node)]
-    (t/is (string? n))))
-
 (t/deftest test-uname
   (let [u (platform-m/uname)]
     (t/is (map? u))
@@ -48,15 +44,6 @@
   (let [p (platform-m/platform)]
     (t/is (string? p))
     (t/is (pos? (count p)))))
-
-(t/deftest test-java-ver
-  (let [v (platform-m/java-ver)]
-    (t/is (string? v))
-    (t/is (pos? (count v)))))
-
-(t/deftest test-python-version
-  (let [v (platform-m/python-version)]
-    (t/is (string? v))))
 
 (t/deftest test-python-version-tuple
   (let [vt (platform-m/python-version-tuple)]

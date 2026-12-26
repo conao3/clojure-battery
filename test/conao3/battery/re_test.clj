@@ -127,10 +127,6 @@
   (let [m (re-m/match "\\d +" "123" re-m/VERBOSE)]
     (t/is (some? m))))
 
-(t/deftest test-sub-count-limit
-  (t/is (= "NUMbc123def456" (re-m/sub "\\d+" "NUM" "123bc123def456" 1)))
-  (t/is (= "NUMbcNUMdefNUM" (re-m/sub "\\d+" "NUM" "123bc123def456"))))
-
 (t/deftest test-finditer-positions
   (let [results (re-m/finditer "\\d+" "a1b22c333")]
     (t/is (= [1 2] (re-m/span (nth results 0))))
@@ -234,7 +230,9 @@
   ;; max-count limits number of replacements
   (t/is (= "xbca" (re-m/sub "a" "x" "abca" 1)))
   (t/is (= "xbcx" (re-m/sub "a" "x" "abca" 2)))
-  (t/is (= "xbcx" (re-m/sub "a" "x" "abca" 99))))
+  (t/is (= "xbcx" (re-m/sub "a" "x" "abca" 99)))
+  (t/is (= "NUMbc123def456" (re-m/sub "\\d+" "NUM" "123bc123def456" 1)))
+  (t/is (= "NUMbcNUMdefNUM" (re-m/sub "\\d+" "NUM" "123bc123def456"))))
 
 (t/deftest test-split-maxsplit
   (t/is (= ["a" "b" "c d"] (vec (re-m/split "\\s+" "a b c d" 2))))

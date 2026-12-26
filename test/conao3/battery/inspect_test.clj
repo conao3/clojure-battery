@@ -45,11 +45,6 @@
     (t/is (contains? f :filename))
     (t/is (contains? f :lineno))))
 
-(t/deftest test-isframe
-  (t/is (true? (inspect-m/isframe? {:filename "foo.clj" :lineno 42 :function "bar"})))
-  (t/is (false? (inspect-m/isframe? {:foo 1})))
-  (t/is (false? (inspect-m/isframe? "not a frame"))))
-
 (t/deftest test-iscoroutinefunction
   (t/is (false? (inspect-m/iscoroutinefunction? (fn [] nil)))))
 
@@ -135,7 +130,10 @@
 (t/deftest test-isframe
   (t/is (false? (inspect-m/isframe? nil)))
   (t/is (false? (inspect-m/isframe? {})))
-  (t/is (false? (inspect-m/isframe? 42))))
+  (t/is (false? (inspect-m/isframe? 42)))
+  (t/is (true? (inspect-m/isframe? {:filename "foo.clj" :lineno 42 :function "bar"})))
+  (t/is (false? (inspect-m/isframe? {:foo 1})))
+  (t/is (false? (inspect-m/isframe? "not a frame"))))
 
 (t/deftest test-getmembers-sorted
   ;; getmembers result is sorted lexicographically by name

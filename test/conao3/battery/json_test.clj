@@ -82,20 +82,12 @@
   (t/is (= "hello\nworld" (json-m/loads "\"hello\\nworld\"")))
   (t/is (= "quote\"inside" (json-m/loads "\"quote\\\"inside\""))))
 
-(t/deftest test-loads-unicode-escape
-  (t/is (= "\u0041" (json-m/loads "\"\\u0041\""))))
-
 (t/deftest test-loads-error-invalid
   (t/is (thrown? clojure.lang.ExceptionInfo (json-m/loads "{invalid}"))))
 
 (t/deftest test-roundtrip
   (let [data {"name" "Alice" "age" 30 "scores" [95.5 87.0 92.3] "active" true "note" nil}]
     (t/is (= data (json-m/loads (json-m/dumps data))))))
-
-(t/deftest test-dumps-indent
-  (let [result (json-m/dumps {"a" 1 "b" [1 2]} :indent 2 :sort-keys true)]
-    (t/is (clojure.string/includes? result "\n"))
-    (t/is (clojure.string/includes? result "  "))))
 
 (t/deftest test-dumps-keywords
   (t/is (= "{\"a\": 1}" (json-m/dumps {:a 1}))))
@@ -122,6 +114,9 @@
 
 (t/deftest test-dumps-indent
   (let [result (json-m/dumps {"a" 1} :indent 2)]
+    (t/is (clojure.string/includes? result "\n"))
+    (t/is (clojure.string/includes? result "  ")))
+  (let [result (json-m/dumps {"a" 1 "b" [1 2]} :indent 2 :sort-keys true)]
     (t/is (clojure.string/includes? result "\n"))
     (t/is (clojure.string/includes? result "  "))))
 

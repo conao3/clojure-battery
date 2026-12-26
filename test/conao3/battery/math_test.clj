@@ -88,11 +88,6 @@
   (t/is (= 1 (math-m/comb 5 5)))
   (t/is (= 0 (math-m/comb 5 6))))
 
-(t/deftest test-perm
-  (t/is (= 20 (math-m/perm 5 2)))
-  (t/is (= 120 (math-m/perm 5)))
-  (t/is (= 1 (math-m/perm 5 0))))
-
 (t/deftest test-isclose
   (t/is (true? (math-m/isclose 1.0 1.0)))
   (t/is (true? (math-m/isclose 1.0 1.0000000001)))
@@ -190,6 +185,7 @@
   (t/is (= 1 (math-m/perm 5 0)))
   (t/is (= 5 (math-m/perm 5 1)))
   (t/is (= 20 (math-m/perm 5 2)))
+  (t/is (= 120 (math-m/perm 5)))
   (t/is (= 120 (math-m/perm 5 5))))
 
 (t/deftest test-modf-truncates-toward-zero

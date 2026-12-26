@@ -64,11 +64,6 @@
   (t/is (= ["foo" "bar"] (pathlib/parts "foo/bar")))
   (t/is (= ["foo"] (pathlib/parts "foo"))))
 
-(t/deftest test-is-absolute
-  (t/is (true? (pathlib/is-absolute? "/foo/bar")))
-  (t/is (false? (pathlib/is-absolute? "foo/bar")))
-  (t/is (false? (pathlib/is-absolute? "foo"))))
-
 (t/deftest test-with-name
   (t/is (= "/foo/baz.txt" (pathlib/with-name "/foo/bar.txt" "baz.txt")))
   (t/is (= "baz.txt" (pathlib/with-name "bar.txt" "baz.txt"))))
@@ -125,6 +120,7 @@
 (t/deftest test-is-absolute
   (t/is (true? (pathlib/is-absolute? "/foo/bar")))
   (t/is (false? (pathlib/is-absolute? "foo/bar")))
+  (t/is (false? (pathlib/is-absolute? "foo")))
   (t/is (false? (pathlib/is-absolute? ".")))
   (t/is (true? (pathlib/is-absolute? "/"))))
 

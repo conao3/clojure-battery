@@ -139,7 +139,6 @@
                singular (subs k (inc eot-in-k) nul-in-k)
                plural (subs k (inc nul-in-k))
                v-parts (clojure.string/split v #"\u0000" -1)
-               trans0 (first v-parts)
                trans1 (when (> (count v-parts) 1) (second v-parts))]
            (cond-> acc
              true (assoc k v)

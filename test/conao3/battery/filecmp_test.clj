@@ -150,9 +150,6 @@
                       vec)]
     (t/is (= expected-report-lines captured))))
 
-(defn- assert-lists-eq [actual expected]
-  (assert-lists actual expected))
-
 (t/deftest test-matching
   (let [{:keys [name name-same name-same-shallow]} (file-compare-setup)]
     (t/is (filecmp/cmp name name))

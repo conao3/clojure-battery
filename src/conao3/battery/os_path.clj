@@ -109,7 +109,6 @@
         (if (empty? rest-paths)
           prefix
           (let [p (first rest-paths)
-                len (min (count prefix) (count p))
                 common (apply str (take-while identity (map #(when (= %1 %2) %1)
                                                              prefix p)))]
             (recur (subs prefix 0 (count common)) (rest rest-paths))))))))

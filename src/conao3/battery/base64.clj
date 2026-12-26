@@ -18,12 +18,6 @@
 (defn- byte-array? [x]
   (instance? (Class/forName "[B") x))
 
-(defn- strip-whitespace [data]
-  (->> (seq data)
-       (remove #(let [b (bit-and % 0xff)]
-                  (or (= b 9) (= b 10) (= b 11) (= b 12) (= b 13) (= b 32))))
-       byte-array))
-
 (def ^:private b64-valid-set
   (set (map byte "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/")))
 

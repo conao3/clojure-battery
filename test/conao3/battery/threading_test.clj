@@ -178,8 +178,7 @@
     (t/is (true? @flag))))
 
 (t/deftest test-semaphore-multiple-permits
-  (let [s (th-m/semaphore 3)
-        count (atom 0)]
+  (let [s (th-m/semaphore 3)]
     (t/is (true? (th-m/semaphore-acquire s)))
     (t/is (true? (th-m/semaphore-acquire s)))
     (t/is (true? (th-m/semaphore-acquire s)))

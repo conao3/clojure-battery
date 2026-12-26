@@ -26,8 +26,7 @@
 
 (defn- crc32-table []
   (let [t    (int-array 256)
-        poly (long 3988292384)    ;; 0xEDB88320 as positive long
-        mask (long 4294967295)]   ;; 0xFFFFFFFF as long
+        poly (long 3988292384)]   ;; 0xEDB88320 as positive long
     (dotimes [n 256]
       (aset t n
             (unchecked-int

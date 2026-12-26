@@ -389,10 +389,7 @@ trggrkg zrffntr pngnybt yvoenel.")
   (let [tempdir "/tmp/gettext-find"
         expected [(create-mo-file tempdir "ga_IE") (create-mo-file tempdir "es_ES")]
         result (gettext/find "mofile" :localedir tempdir :languages ["ga_IE" "es_ES"] :all true)]
-    (t/is (= expected (vector
-                        (create-mo-file tempdir "ga_IE")
-                        (create-mo-file tempdir "es_ES")
-                        )))))
+    (t/is (= expected result))))
 
 (t/deftest test-find-deduplication
   (let [tempdir "/tmp/gettext-find"

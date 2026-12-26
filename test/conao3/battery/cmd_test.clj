@@ -65,8 +65,7 @@
     (t/is (= "(Cmd) " (:prompt c)))))
 
 (t/deftest test-output-written-to-handler
-  (let [captured (atom "")
-        handlers {"echo" (fn [args out] (.write out (str "ECHO:" args)) nil)
+  (let [handlers {"echo" (fn [args out] (.write out (str "ECHO:" args)) nil)
                   "EOF"  (fn [_ _] true)}
         c (cmd/make-cmd handlers (fn [] true))
         output (cmd/run-cmdloop c "echo hello")]

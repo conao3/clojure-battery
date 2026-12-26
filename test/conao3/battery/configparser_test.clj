@@ -67,10 +67,6 @@
     (t/is (= "fallback" (configparser/get cfg "section1" "no-such" "fallback")))
     (t/is (= "fallback" (configparser/get cfg "no-such-section" "foo" "fallback")))))
 
-(t/deftest test-multiline-values
-  (let [cfg (configparser/read-string "[section1]\nfoo=this line is much, much longer\n    than my editor\n    likes it.\n")]
-    (t/is (= "this line is much, much longer\nthan my editor\nlikes it." (configparser/get cfg "section1" "foo")))))
-
 (t/deftest test-comment-prefixes
   (let [cfg (configparser/read-string "[section1]\nfoo=bar  ; inline comment\nbaz=qux  # another comment\n")]
     (t/is (= "bar" (configparser/get cfg "section1" "foo")))
@@ -111,7 +107,9 @@
 (t/deftest test-multiline-values
   ;; Indented continuation lines are part of the value
   (let [cfg (configparser/read-string "[s]\nkey=first line\n\tsecond line\n\tthird line\n")]
-    (t/is (= "first line\nsecond line\nthird line" (configparser/get cfg "s" "key")))))
+    (t/is (= "first line\nsecond line\nthird line" (configparser/get cfg "s" "key"))))
+  (let [cfg (configparser/read-string "[section1]\nfoo=this line is much, much longer\n    than my editor\n    likes it.\n")]
+    (t/is (= "this line is much, much longer\nthan my editor\nlikes it." (configparser/get cfg "section1" "foo")))))
 
 (t/deftest test-duplicate-section-merges
   ;; Duplicate sections should merge (not overwrite)

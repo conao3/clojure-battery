@@ -41,34 +41,6 @@
 (defn- get-opt-id [opt-strings]
   (str/join "/" opt-strings))
 
-(defn- validate-opt-string [opt-str opt-id]
-  (cond
-    (< (count opt-str) 2)
-    (throw (option-error (str "invalid option string '" opt-str
-                              "': must be at least two characters long")
-                         opt-str))
-
-    (and (= (subs opt-str 0 2) "--") (= (count opt-str) 2))
-    (throw (option-error (str "invalid short option string '--': must be "
-                              "of the form -x, (x any non-dash char)")
-                         opt-str))
-
-    (and (= (subs opt-str 0 1) "-") (not= (subs opt-str 0 2) "--") (> (count opt-str) 2))
-    (throw (option-error (str "invalid long option string '" opt-str
-                              "': must start with --, followed by non-dash")
-                         opt-str))
-
-    (and (= (subs opt-str 0 2) "--") (= (count opt-str) 3) (= (nth opt-str 2) \-))
-    (throw (option-error (str "invalid long option string '" opt-str
-                              "': must start with --, followed by non-dash")
-                         opt-str))
-
-    (and (= (subs opt-str 0 1) "-") (not= (subs opt-str 0 2) "--") (> (count opt-str) 2)
-         (= (nth opt-str 1) \-))
-    nil
-
-    :else nil))
-
 (defn- validate-opt-strings! [opt-strings]
   (when (empty? opt-strings)
     (throw (ex-info "at least one option string must be supplied"
@@ -322,15 +294,6 @@
                         [""]
                         words)]
       lines)))
-
-(defn- format-help-text [text width current-col indent]
-  (if (nil? text)
-    ""
-    (let [avail (- width (count indent))
-          lines (if (<= avail 0)
-                  (wrap-text text 10 indent)
-                  (wrap-text text avail indent))]
-      (str/join (str "\n" indent) lines))))
 
 (defn make-parser
   [& args]
@@ -1002,33 +965,6 @@
                         words)]
       (str (str/join "\n" lines) "\n"))))
 
-(defn- format-option-help [opt short-first width indent]
-  (let [opt-str (format-option-strings opt short-first)
-        help-text (let [h (:help opt)
-                        default-tag (get-in {} [:formatter :default-tag] "%default")]
-                    h)
-        opt-col-width 24
-        opt-str-padded (if (<= (count opt-str) (- opt-col-width 2))
-                         (format (str "%-" (- opt-col-width 1) "s") opt-str)
-                         (str opt-str "\n" (apply str (repeat opt-col-width " "))))]
-    (if help-text
-      (let [avail (- width opt-col-width)
-            words (str/split help-text #"\s+")
-            first-line-avail (- width opt-col-width)
-            lines (reduce (fn [acc word]
-                            (let [current (last acc)
-                                  line (if (= current "") word (str current " " word))]
-                              (if (and (pos? avail) (> (count line) (if (pos? avail) avail 10)))
-                                (if (= current "")
-                                  (conj (vec (butlast acc)) word)
-                                  (conj acc word))
-                                (conj (vec (butlast acc)) line))))
-                          [""]
-                          words)
-            formatted-lines (str/join (str "\n" (apply str (repeat opt-col-width " "))) lines)]
-        (str indent opt-str-padded formatted-lines))
-      (str indent opt-str))))
-
 (defn format-help [parser]
   (let [prog (get-prog parser)
         usage-str (get-usage parser)
@@ -1043,18 +979,9 @@
         usable-width (- width 1)
         indent "  "
         opt-col-width 24
-        help-col-start opt-col-width
 
         format-opt-strings (fn [opt]
                              (format-option-strings opt short-first))
-
-        expand-default (fn [help-str opt-map default-values]
-                         (if (and default-tag help-str)
-                           (let [dest (:dest opt-map)
-                                 dval (get default-values dest)]
-                             (str/replace help-str default-tag
-                                          (if (nil? dval) "none" (str dval))))
-                           help-str))
 
         format-single-opt (fn [opt default-values]
                             (let [opt-str (format-opt-strings opt)
@@ -1138,18 +1065,6 @@
          groups-text
          (when-let [epi (:epilog parser)]
            (str "\n" epi "\n")))))
-
-(defn- intercepting-parse-args [parser args]
-  (try
-    (parse-args parser args)
-    (catch Exception e
-      (let [data (ex-data e)]
-        (cond
-          (= (:type data) ::parse-error) (throw (ex-info (:msg data) {:type ::intercepted-error :error-message (:msg data)}))
-          (= (:type data) ::bad-option-error) (throw (ex-info (str "no such option: " (:opt-str data)) {:type ::intercepted-error :error-message (str "no such option: " (:opt-str data))}))
-          (= (:type data) ::ambiguous-option-error) (throw (ex-info (.getMessage e) {:type ::intercepted-error :error-message (.getMessage e)}))
-          (= (:type data) ::option-value-error) (throw (ex-info (.getMessage e) {:type ::intercepted-error :error-message (.getMessage e)}))
-          :else (throw e))))))
 
 (defn test-dispatch
   [test-id]
@@ -2073,8 +1988,7 @@
 
       :optparse/test-callback
       (do
-        (let [results (atom {})
-              process-opt (fn [option opt value parser_]
+        (let [process-opt (fn [option opt value parser_]
                             (if (= opt "-x")
                               (do
                                 (assert (= (:short-opts option) ["-x"]))
@@ -2157,8 +2071,7 @@
 
       :optparse/test-many-args
       (do
-        (let [results (atom [])
-              process-many (fn [option opt value parser_]
+        (let [process-many (fn [option opt value parser_]
                              (let [expected (cond
                                               (= opt "-a") ["foo" "bar"]
                                               (= opt "--apple") ["ding" "dong"]

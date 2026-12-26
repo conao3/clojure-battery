@@ -23,11 +23,7 @@
 
 (t/deftest test-priority
   (let [results (atom [])
-        s (sched/scheduler)
-        cases [[[1 2 3 4 5] [1 2 3 4 5]]
-               [[5 4 3 2 1] [1 2 3 4 5]]
-               [[2 5 3 1 4] [1 2 3 4 5]]
-               [[1 2 3 2 1] [1 1 2 2 3]]]]
+        s (sched/scheduler)]
     (t/are [priorities expected]
            (do
              (reset! results [])

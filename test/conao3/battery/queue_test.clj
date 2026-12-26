@@ -71,8 +71,7 @@
 
 (t/deftest test-queue-thread-safe
   (let [q   (q-m/make-queue)
-        n   50
-        results (atom [])]
+        n   50]
     (let [threads (map #(Thread. (fn [] (q-m/queue-put q %))) (range n))]
       (doseq [t threads] (.start t))
       (doseq [t threads] (.join t)))

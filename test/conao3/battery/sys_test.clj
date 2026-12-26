@@ -30,14 +30,6 @@
   (t/is (or (= "big" sys-m/byteorder)
             (= "little" sys-m/byteorder))))
 
-(t/deftest test-getdefaultencoding
-  (let [enc (sys-m/getdefaultencoding)]
-    (t/is (string? enc))
-    (t/is (pos? (count enc)))))
-
-(t/deftest test-getrecursionlimit
-  (t/is (pos? (sys-m/getrecursionlimit))))
-
 (t/deftest test-setrecursionlimit
   (t/is (nil? (sys-m/setrecursionlimit 2000))))
 
@@ -49,16 +41,6 @@
         s2 (sys-m/intern "hello")]
     (t/is (= s1 s2))
     (t/is (identical? s1 s2))))
-
-(t/deftest test-path
-  (let [p (sys-m/path)]
-    (t/is (vector? p))
-    (t/is (every? string? p))))
-
-(t/deftest test-modules
-  (let [m (sys-m/modules)]
-    (t/is (map? m))
-    (t/is (pos? (count m)))))
 
 (t/deftest test-exc-info
   (let [info (sys-m/exc-info)]
